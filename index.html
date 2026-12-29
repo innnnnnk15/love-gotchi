@@ -146,7 +146,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 14px calc(22px + env(safe-area-inset-bottom));
+      padding: 16px 14px calc(20px + env(safe-area-inset-bottom));
       overflow-x: hidden;
       transition: background 0.35s ease;
     }
@@ -191,7 +191,7 @@
       background: linear-gradient(160deg, var(--shell-top) 0%, var(--shell-main) 46%, var(--shell-bottom) 100%);
       border: 3.5px solid var(--shell-border);
       border-radius: 48px 48px 66px 66px;
-      padding: 18px 18px 22px;
+      padding: 17px 17px 21px;
       position: relative;
       z-index: 2;
       overflow: hidden;
@@ -273,7 +273,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       gap: 6px;
     }
 
@@ -418,9 +418,15 @@
       flex-shrink: 0;
     }
 
+    .led-dot.sleeping {
+      background: #6f86ff;
+      box-shadow: 0 0 0 2px rgba(111, 134, 255, 0.25), 0 0 8px #6f86ff;
+      animation: ledPulse 3.6s infinite;
+    }
+
     @keyframes ledPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 0.45; transform: scale(0.9); }
     }
 
     .bezel-right {
@@ -469,7 +475,12 @@
       box-shadow:
         inset 0 5px 12px rgba(22, 56, 22, 0.26),
         inset 0 -2px 4px rgba(255, 255, 255, 0.25);
-      transition: background 0.3s ease;
+      transition: background 0.35s ease, filter 0.35s ease;
+    }
+
+    /* 哄睡模式柔和夜幕调暗 */
+    .lcd-screen.sleep-dim {
+      filter: brightness(0.84) contrast(0.96);
     }
 
     .lcd-screen::after {
@@ -523,6 +534,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: none;
     }
 
     #petCanvas {
@@ -533,7 +545,7 @@
       image-rendering: crisp-edges;
     }
 
-    /* 外出倒计时悬浮条 */
+    /* 外出倒计时 / 街机 HUD */
     .outing-hud {
       position: absolute;
       top: 7px;
@@ -574,6 +586,58 @@
       flex-shrink: 0;
     }
 
+    /* 街机结算浮层 */
+    .arcade-result {
+      position: absolute;
+      inset: 14px 16px;
+      background: var(--lcd-bubble);
+      border: 2.5px solid var(--lcd-dark);
+      border-radius: 12px;
+      z-index: 7;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      color: var(--lcd-dark);
+      box-shadow: 3px 3px 0 rgba(22, 56, 22, 0.3);
+      gap: 6px;
+    }
+
+    .arcade-result.show {
+      display: flex;
+    }
+
+    .arcade-res-title {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .arcade-res-sub {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .arcade-res-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .arcade-btn-mini {
+      border: 2px solid var(--lcd-dark);
+      background: var(--lcd-light);
+      color: var(--lcd-dark);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--lcd-dark);
+    }
+
     /* 屏幕对话气泡 */
     .speech-bubble {
       position: absolute;
@@ -600,7 +664,11 @@
       transform: scale(1.02);
     }
 
-    /* 屏幕内抽屉通用样式（投喂冰箱 / 放风定时 / 猜拳） */
+    .speech-bubble.hidden {
+      display: none;
+    }
+
+    /* 屏幕内抽屉通用样式 */
     .lcd-drawer {
       position: absolute;
       inset: 0;
@@ -834,7 +902,7 @@
 
     /* 嵌入式胶囊数值条 */
     .stats-panel {
-      margin-top: 11px;
+      margin-top: 10px;
       background: var(--panel-bg);
       border: 2.5px solid var(--shell-border);
       border-radius: 18px;
@@ -896,10 +964,10 @@
 
     /* 四颗糖果 3D 果冻按键 */
     .action-grid {
-      margin-top: 12px;
+      margin-top: 11px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .action-btn {
@@ -951,9 +1019,62 @@
     .action-btn.alt-3 { background: linear-gradient(180deg, #8696ff, #6173f5); --btn-skirt: #3a4ac2; }
     .action-btn.alt-4 { background: linear-gradient(180deg, #52d1a0, #2fb585); --btn-skirt: #1c825e; }
 
-    /* 底部扬声器与彩蛋按钮 */
+    /* 四颗功能副键（街机 / 装扮屋 / 每日签 / 哄睡） */
+    .sub-dock {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .sub-pill {
+      border: 2px solid var(--shell-border);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--shell-text);
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 3px 0 var(--shell-border);
+      position: relative;
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .sub-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shell-border);
+    }
+
+    .sub-pill.active-sleep {
+      background: #dce4ff;
+      color: #2f3b8c;
+    }
+
+    .sub-dot {
+      position: absolute;
+      top: -4px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff4769;
+      border: 1.5px solid #fff;
+      display: none;
+    }
+
+    .sub-dot.show {
+      display: block;
+    }
+
+    /* 底部扬声器与证书按钮 */
     .console-footer {
-      margin-top: 15px;
+      margin-top: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -969,7 +1090,7 @@
 
     .speaker-slot {
       width: 5px;
-      height: 16px;
+      height: 15px;
       border-radius: 99px;
       background: var(--shell-border);
       opacity: 0.42;
@@ -1017,7 +1138,7 @@
     }
 
     .desk-caption {
-      margin-top: 13px;
+      margin-top: 12px;
       font-size: 11px;
       font-weight: 700;
       color: var(--shell-text);
@@ -1114,7 +1235,7 @@
       line-height: 1.5;
     }
 
-    /* 背包双标签页 */
+    /* 双标签页 */
     .tab-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1137,6 +1258,126 @@
       background: #ffe388;
       color: #352822;
       box-shadow: 0 2px 0 #352822;
+    }
+
+    /* 小屋装扮商店卡片 */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .shop-card {
+      border: 2px solid #352822;
+      border-radius: 15px;
+      background: #fffaf2;
+      padding: 10px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 2px 0 #352822;
+    }
+
+    .shop-card.equipped {
+      background: #fff3f7;
+      border-color: #ff4d7d;
+    }
+
+    .shop-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .shop-desc {
+      font-size: 11px;
+      color: #76685a;
+      line-height: 1.35;
+    }
+
+    .shop-action-btn {
+      width: 100%;
+      border: 1.8px solid #352822;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      background: #ffe899;
+      color: #352822;
+    }
+
+    .shop-action-btn.owned {
+      background: #e9f9f0;
+      color: #1f6b4a;
+    }
+
+    .shop-action-btn.on {
+      background: #ff5d8f;
+      color: #ffffff;
+    }
+
+    /* 每日恋爱签卡片 */
+    .fortune-slip {
+      background: linear-gradient(180deg, #fffdf4 0%, #fff4dc 100%);
+      border: 2.5px solid #352822;
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: inset 0 0 0 3px #fff, 0 4px 0 #352822;
+      margin-bottom: 12px;
+    }
+
+    .fortune-rank {
+      display: inline-block;
+      background: #e23b4e;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 99px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .fortune-poem {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #352822;
+      line-height: 1.55;
+      margin: 6px 0 12px;
+    }
+
+    .fortune-yiji {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      text-align: left;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .yiji-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed #b9a996;
+      border-radius: 11px;
+      padding: 8px 9px;
+    }
+
+    .streak-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff3f7;
+      border: 2px solid #352822;
+      border-radius: 13px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
     }
 
     .egg-item {
@@ -1569,7 +1810,7 @@
             <button class="icon-btn" id="btnCycleTheme" title="切换外壳配色">🎨</button>
             <button class="icon-btn" id="btnSnapshot" title="拍立得留念">📸</button>
             <button class="icon-btn" id="btnSound" title="8-bit 音效开关">🔊</button>
-            <button class="icon-btn" id="btnBag" title="特权背包与彩蛋图鉴">
+            <button class="icon-btn" id="btnBag" title="背包与图鉴">
               🎒
               <span class="badge-dot" id="bagCount">0</span>
             </button>
@@ -1581,8 +1822,8 @@
         <div class="screen-bezel">
           <div class="bezel-header">
             <div class="power-led">
-              <span class="led-dot"></span>
-              <span id="bondRank">刚领养的小呆瓜</span>
+              <span class="led-dot" id="ledDot"></span>
+              <span id="bondRank">第1天 · 刚领养的小呆瓜</span>
             </div>
             <div class="bezel-right">
               <button class="coin-pill" id="btnQuickRps" title="点我猜拳赚爱心币">💰 <span id="coinVal">60</span></button>
@@ -1590,13 +1831,13 @@
             </div>
           </div>
 
-          <div class="lcd-screen">
+          <div class="lcd-screen" id="lcdScreen">
             <div class="lcd-status-strip">
               <span class="lcd-status-left" id="lcdHeader">♥ 小粘人精 · 待机发呆</span>
-              <span class="lcd-status-right" id="lcdMeta" title="点击查看彩蛋图鉴">LV.1 · 🥚0/8</span>
+              <span class="lcd-status-right" id="lcdMeta" title="点击查看图鉴">LV.1 · 🥚0/8</span>
             </div>
 
-            <div class="canvas-stage" id="canvasStage" title="点我戳戳小人">
+            <div class="canvas-stage" id="canvasStage" title="点我互动 / 街机时左右滑动">
               <canvas id="petCanvas" width="320" height="212"></canvas>
 
               <!-- 外出倒计时条 -->
@@ -1605,11 +1846,27 @@
                 <button class="outing-recall-btn" id="btnRecallEarly">📣 喊回来</button>
               </div>
 
+              <!-- 街机顶部状态条 -->
+              <div class="outing-hud" id="arcadeHud">
+                <span id="arcadeStats">⏱️ 20s · ⭐ 0分 · 🏆 0</span>
+                <button class="outing-recall-btn" id="btnExitArcade">✕ 退出</button>
+              </div>
+
+              <!-- 街机结算卡片 -->
+              <div class="arcade-result" id="arcadeResult">
+                <div class="arcade-res-title" id="arcadeResTitle">🕹️ 本局结算</div>
+                <div class="arcade-res-sub" id="arcadeResSub">得分 0 · 赚到 💰+10</div>
+                <div class="arcade-res-btns">
+                  <button class="arcade-btn-mini" id="btnArcadeAgain">再来一局</button>
+                  <button class="arcade-btn-mini" id="btnArcadeBack">返回掌机</button>
+                </div>
+              </div>
+
               <div class="speech-bubble" id="speechBubble">
                 宝宝来啦！快点下面糖果按钮陪小粘人精玩嘛～
               </div>
 
-              <!-- 投喂冰箱抽屉（库存 + 获取条件 + 补货） -->
+              <!-- 投喂冰箱抽屉 -->
               <div class="lcd-drawer" id="feedDrawer">
                 <div class="drawer-head">
                   <span id="feedTitle">🍽️ 冰箱库存</span>
@@ -1659,7 +1916,7 @@
                   <button class="drawer-close-btn" id="btnCloseRps">✕</button>
                 </div>
                 <div class="rps-body">
-                  <div class="rps-status" id="rpsStatus">来一局吧！赢了{petName}就乖乖上交私房钱～</div>
+                  <div class="rps-status" id="rpsStatus">来一局吧！赢了就乖乖上交私房钱～</div>
                   <div class="rps-btns">
                     <button class="rps-btn" data-rps="rock">✊ 石头</button>
                     <button class="rps-btn" data-rps="scissors">✌️ 剪刀</button>
@@ -1698,6 +1955,17 @@
           <button class="action-btn alt-4" id="btnWalk">🎈 放风</button>
         </div>
 
+        <!-- 四颗复古副功能键（街机 / 装扮屋 / 每日签 / 哄睡） -->
+        <div class="sub-dock">
+          <button class="sub-pill" id="btnArcade">🕹️ 街机</button>
+          <button class="sub-pill" id="btnShop">🏠 装扮</button>
+          <button class="sub-pill" id="btnFortune">
+            🔮 抽签
+            <span class="sub-dot" id="fortuneDot"></span>
+          </button>
+          <button class="sub-pill" id="btnSleep">🛌 哄睡</button>
+        </div>
+
         <!-- 底部 -->
         <div class="console-footer">
           <div class="speaker-grill" aria-hidden="true">
@@ -1721,6 +1989,46 @@
     </div>
   </div>
 
+  <!-- 像素小屋装扮商店弹窗 -->
+  <div class="modal-overlay" id="shopModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">PIXEL ROOM SHOP</div>
+          <h2 class="modal-title">🏠 小屋装扮与限定套装</h2>
+        </div>
+        <button class="modal-close" id="btnCloseShop">✕</button>
+      </div>
+      <div class="streak-banner">
+        <span>💰 当前爱心币：<b id="shopCoinVal">60</b></span>
+        <span>买完即刻画进屏幕 ✨</span>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tabDecor">🪴 像素家具</button>
+        <button class="tab-btn" id="tabOutfits">🦖 趣味套装</button>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <!-- 每日恋爱签 & 连续云养天数弹窗 -->
+  <div class="modal-overlay" id="fortuneModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">DAILY LOVE FORTUNE</div>
+          <h2 class="modal-title">🔮 今日恋爱签 &amp; 云养打卡</h2>
+        </div>
+        <button class="modal-close" id="btnCloseFortune">✕</button>
+      </div>
+      <div class="streak-banner">
+        <span>📅 已云养：<b id="streakDays">第 1 天</b></span>
+        <span id="fortuneStatusTag">今日未抽签</span>
+      </div>
+      <div id="fortuneBody"></div>
+    </div>
+  </div>
+
   <!-- 快捷改名弹窗 -->
   <div class="modal-overlay" id="adoptionModal">
     <div class="modal-card">
@@ -1731,7 +2039,7 @@
         </div>
         <button class="modal-close" id="btnCloseAdoption">✕</button>
       </div>
-      <p class="modal-desc">改好名字与称呼后，所有互动台词、特权小票、彩蛋和永久买断证书都会自动联动更新。</p>
+      <p class="modal-desc">改好名字与称呼后，所有互动台词、特权小票、恋爱签和永久买断证书都会自动联动更新。</p>
 
       <div class="field-group">
         <label class="field-label" for="adoptPetName">1. 给电子对象取个名字</label>
@@ -1843,26 +2151,26 @@
       <div class="modal-head">
         <div>
           <div class="modal-kicker">COLLECTION</div>
-          <h2 class="modal-title">🎒 背包与彩蛋图鉴</h2>
+          <h2 class="modal-title">🎒 背包与收集图鉴</h2>
         </div>
         <button class="modal-close" id="btnCloseBag">✕</button>
       </div>
       <div class="tab-bar">
         <button class="tab-btn active" id="tabVouchers">🧾 特权纸条</button>
-        <button class="tab-btn" id="tabEggs">🥚 彩蛋图鉴 (0/8)</button>
+        <button class="tab-btn" id="tabEggs">🥚 收集图鉴 (0/8)</button>
       </div>
       <div id="bagTabBody">
         <p class="modal-desc">放风寻宝带回来的特权纸条，点击可展开热敏小票，截图找真人兑现！</p>
         <div class="bag-list" id="bagList"></div>
       </div>
       <div id="eggTabBody" style="display:none;">
-        <p class="modal-desc">掌机里藏着 8 个互动彩蛋，每次发现新彩蛋都会奖励爱心币或限定料理！</p>
+        <p class="modal-desc">每次偶然触发新惊喜都会记录在这里，并赠送爱心币或限定料理～</p>
         <div class="bag-list" id="eggList"></div>
       </div>
     </div>
   </div>
 
-  <!-- 暗号输入彩蛋弹窗 -->
+  <!-- 暗号输入弹窗 -->
   <div class="modal-overlay" id="secretModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -1904,8 +2212,13 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "love_gotchi_2026_deluxe_v5";
+      const STORAGE_KEY = "love_gotchi_2026_deluxe_v6";
       const THEMES = ["yellow", "pink", "mint", "purple"];
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
 
       const DEFAULT_STATE = {
         petName: "小粘人精",
@@ -1922,6 +2235,17 @@
         patCount: 0,
         walkCount: 0,
         rpsWins: 0,
+        arcadeBest: 0,
+        arcadeRewardClaimed: false,
+        daysCount: 1,
+        lastVisitDate: "",
+        lastFortuneDate: "",
+        todayFortune: null,
+        sleeping: false,
+        ownedDecor: [],
+        activeDecor: [],
+        ownedOutfits: [],
+        activeOutfit: "",
         foodStock: {
           milktea: 2,
           bbq: 1,
@@ -1931,23 +2255,57 @@
           cake: 0,
           bento: 0
         },
-        outing: null, // { type, name, startAt, endAt, durationSec }
+        outing: null,
         eggs: [],
         bag: [],
         certUnlocked: false,
         soundOn: true
       };
 
-      // 7 款美食 + 解锁/获取条件 + 丰富台词
+      // 像素小屋家具与趣味套装商店
+      const SHOP_DECOR = [
+        { id: "plant", icon: "🪴", name: "窗台小盆栽", price: 45, desc: "在屏幕左边摆一盆会轻轻摇晃的像素嫩芽" },
+        { id: "lamp", icon: "🛋️", name: "温馨小台灯", price: 65, desc: "在屏幕右侧放一张迷你书桌与暖光台灯" },
+        { id: "frame", icon: "🖼️", name: "爱心照片墙", price: 80, desc: "房间背景挂上专属像素爱心相框" },
+        { id: "lights", icon: "✨", name: "梦幻星星灯串", price: 100, desc: "屏幕上方垂挂一排一闪一闪的小灯串" },
+        { id: "kitty", icon: "🐱", name: "像素小猫咪", price: 120, desc: "领养一只会在地板散步摇尾巴的像素猫伴侣" }
+      ];
+
+      const SHOP_OUTFITS = [
+        { id: "shades", icon: "🕶️", name: "酷炫像素墨镜", price: 70, desc: "戴上之后立刻变身掌机界最靓的仔" },
+        { id: "dino", icon: "🦖", name: "小恐龙连体衣", price: 150, desc: "自带像素恐龙背刺和晃来晃去的小尾巴" },
+        { id: "astro", icon: "👩‍🚀", name: "宇航员玻璃头盔", price: 180, desc: "戴上复古太空泡泡头盔，准备带你私奔月球" }
+      ];
+
+      // 每日恋爱签池（10 支原创签文）
+      const FORTUNES = [
+        { rank: "上上签", poem: "今朝鹊喜绕指尖，{ownerTitle}说什么都对，{petName}负责全盘接单！", yi: "被请喝全糖奶茶、主动贴贴", ji: "自己下楼拿快递、生闷气", luckyFood: "🧋 全糖奶茶" },
+        { rank: "大吉签", poem: "微风不燥阳光正好，{petName}对{ownerTitle}的喜欢今日暴涨 200%！", yi: "逛街牵手、拍好看合照", ji: "晚饭吃太少、忘记夸自己", luckyFood: "🍰 草莓蛋糕" },
+        { rank: "暴富签", poem: "财神爷路过掌机顺手撒币，今天玩街机和放风手气极旺！", yi: "玩一局接奶茶街机、放风寻宝", ji: "犹豫不决错过美食", luckyFood: "🍲 热辣火锅" },
+        { rank: "粘人签", poem: "今日适宜无限续杯温柔，{petName}已提前预约{ownerTitle}一整天的抱抱。", yi: "疯狂摸头、发搞笑表情包", ji: "超过两小时不理小人", luckyFood: "🍗 炸鸡桶" },
+        { rank: "甜蜜签", poem: "世间所有温柔都在赶来见{ownerTitle}的路上，{petName}跑在最前面！", yi: "吃顿热乎大餐、睡前说晚安", ji: "熬夜刷手机太晚", luckyFood: "🍣 鲜切寿司" },
+        { rank: "幸运签", poem: "小确幸正在派送中，今天遇到的小麻烦都会被{petName}一口吃掉。", yi: "换个新外壳配色、点杯热饮", ji: "内耗、自己扛委屈", luckyFood: "🍢 深夜烧烤" },
+        { rank: "满级签", poem: "两颗心跳同频共振，不管线上线下，{ownerTitle}永远是{petName}的偏爱与例外。", yi: "点开拍立得留念、一起看电影", ji: "客气见外", luckyFood: "💝 爱心便当" },
+        { rank: "躺平签", poem: "偶尔摆烂也是超能力！今天允许{ownerTitle}理直气壮地什么都不干。", yi: "窝在被窝刷剧、使唤{petName}", ji: "加班、定太早的闹钟", luckyFood: "🧋 全糖奶茶" }
+      ];
+
+      const GOODNIGHT_LINES = [
+        "嘘～{petName}钻进小被窝啦。今天辛苦{ownerTitle}了，晚安好梦，梦里也要见面哦 🌙",
+        "盖好像素小被子！{ownerTitle}也早点闭眼休息吧，{petName}会在星光里替你守夜 ✨",
+        "电量切入省电模式…在彻底睡着前再小声说一句：今天也超级超级喜欢{ownerTitle}，晚安 💤",
+        "星星亮啦，烦恼全部清零！愿{ownerTitle}今晚一觉睡到自然醒，明天醒来继续贴贴 🛌"
+      ];
+
+      const WAKEUP_LINES = [
+        "伸个大懒腰～被{ownerTitle}叫醒的瞬间，{petName}今天又是元气满满的一天！☀️",
+        "揉揉眼睛！刚刚梦到{ownerTitle}请我吃了超大一顿火锅，嘿嘿早安呀～",
+        "叮咚！{petName}重启成功！精神值 100%，立刻原地给{ownerTitle}比个大爱心 💖"
+      ];
+
+      // 7 款美食
       const FOODS = [
         {
-          key: "milktea",
-          name: "全糖奶茶",
-          icon: "🧋",
-          cost: 20,
-          hunger: 15,
-          happy: 14,
-          obey: 4,
+          key: "milktea", name: "全糖奶茶", icon: "🧋", cost: 20, hunger: 15, happy: 14, obey: 4,
           condText: "基础常备 · 摸头/放风掉落",
           isUnlocked: () => true,
           lines: [
@@ -1957,19 +2315,10 @@
           ]
         },
         {
-          key: "bbq",
-          name: "深夜烧烤",
-          icon: "🍢",
-          cost: 25,
-          hunger: 20,
-          happy: 15,
-          obey: 5,
+          key: "bbq", name: "深夜烧烤", icon: "🍢", cost: 25, hunger: 20, happy: 15, obey: 5,
           condText: "21点后补货半价 · 放风可捡",
           isUnlocked: () => true,
-          getPrice: () => {
-            const h = new Date().getHours();
-            return (h >= 21 || h < 4) ? 12 : 25;
-          },
+          getPrice: () => { const h = new Date().getHours(); return (h >= 21 || h < 4) ? 12 : 25; },
           lines: [
             "滋滋冒油的烤串！{petName}宣布和{ownerTitle}组成「深夜碳水同盟」！",
             "老板再来十串掌中宝！有{ownerTitle}陪着撸串，{petName}开心到原地起飞～",
@@ -1977,13 +2326,7 @@
           ]
         },
         {
-          key: "chicken",
-          name: "炸鸡桶",
-          icon: "🍗",
-          cost: 35,
-          hunger: 24,
-          happy: 16,
-          obey: 5,
+          key: "chicken", name: "炸鸡桶", icon: "🍗", cost: 35, hunger: 24, happy: 16, obey: 5,
           condText: "需互动 ≥ 5 次解锁",
           isUnlocked: (s) => s.actions >= 5 || (s.foodStock.chicken || 0) > 0,
           lines: [
@@ -1993,13 +2336,7 @@
           ]
         },
         {
-          key: "sushi",
-          name: "鲜切寿司",
-          icon: "🍣",
-          cost: 42,
-          hunger: 18,
-          happy: 18,
-          obey: 8,
+          key: "sushi", name: "鲜切寿司", icon: "🍣", cost: 42, hunger: 18, happy: 18, obey: 8,
           condText: "需乖巧 ≥ 80% 解锁点单",
           isUnlocked: (s) => s.obey >= 80 || (s.foodStock.sushi || 0) > 0,
           lines: [
@@ -2009,13 +2346,7 @@
           ]
         },
         {
-          key: "hotpot",
-          name: "热辣火锅",
-          icon: "🍲",
-          cost: 55,
-          hunger: 28,
-          happy: 20,
-          obey: 7,
+          key: "hotpot", name: "热辣火锅", icon: "🍲", cost: 55, hunger: 28, happy: 20, obey: 7,
           condText: "需放风 ≥ 1 次解锁",
           isUnlocked: (s) => s.walkCount >= 1 || (s.foodStock.hotpot || 0) > 0,
           lines: [
@@ -2025,13 +2356,7 @@
           ]
         },
         {
-          key: "cake",
-          name: "草莓蛋糕",
-          icon: "🍰",
-          cost: 48,
-          hunger: 16,
-          happy: 22,
-          obey: 9,
+          key: "cake", name: "草莓蛋糕", icon: "🍰", cost: 48, hunger: 16, happy: 22, obey: 9,
           condText: "需摸头 ≥ 3 次解锁烘焙",
           isUnlocked: (s) => s.patCount >= 3 || (s.foodStock.cake || 0) > 0,
           lines: [
@@ -2041,15 +2366,8 @@
           ]
         },
         {
-          key: "bento",
-          name: "限定爱心便当",
-          icon: "💝",
-          cost: 0,
-          secret: true,
-          hunger: 35,
-          happy: 30,
-          obey: 25,
-          condText: "隐藏料理：仅彩蛋 / 微旅行稀有掉落",
+          key: "bento", name: "限定爱心便当", icon: "💝", cost: 0, secret: true, hunger: 35, happy: 30, obey: 25,
+          condText: "隐藏料理：奇遇 / 微旅行稀有掉落",
           isUnlocked: (s) => (s.foodStock.bento || 0) > 0,
           lines: [
             "哇！！是传说中的隐藏爱心便当！{petName}感动得眼泪汪汪，发誓一辈子黏着{ownerTitle}！",
@@ -2060,61 +2378,22 @@
 
       const TRIPS = {
         stroll: {
-          name: "楼下散步",
-          icon: "🚶",
-          durationSec: 15,
-          hungerCost: 5,
-          coinsMin: 22,
-          coinsMax: 34,
-          voucherChance: 0.45,
+          name: "楼下散步", icon: "🚶", durationSec: 15, hungerCost: 5, coinsMin: 22, coinsMax: 34, voucherChance: 0.45,
           foodPool: ["milktea", "bbq"],
-          startLines: [
-            "{petName}揣着小布袋下楼溜达 15 秒，说不定能给{ownerTitle}捡点好东西回来～",
-            "出门吹吹风！15 秒后准时回家向{ownerTitle}报到！"
-          ],
-          travelLines: [
-            "路过楼下便利店，偷偷瞄了一眼{ownerTitle}爱喝的奶茶…",
-            "看见一只超像我的小狗，忍不住停下来对视了 3 秒钟…",
-            "在路边捡到一片心形树叶，先小心翼翼夹进口袋给{ownerTitle}！"
-          ]
+          startLines: ["{petName}揣着小布袋下楼溜达 15 秒，说不定能给{ownerTitle}捡点好东西回来～", "出门吹吹风！15 秒后准时回家向{ownerTitle}报到！"],
+          travelLines: ["路过楼下便利店，偷偷瞄了一眼{ownerTitle}爱喝的奶茶…", "看见一只超像我的小狗，忍不住停下来对视了 3 秒钟…", "在路边捡到一片心形树叶，先小心翼翼夹进口袋给{ownerTitle}！"]
         },
         market: {
-          name: "逛夜市寻宝",
-          icon: "🛍️",
-          durationSec: 45,
-          hungerCost: 10,
-          coinsMin: 50,
-          coinsMax: 72,
-          voucherChance: 0.85,
+          name: "逛夜市寻宝", icon: "🛍️", durationSec: 45, hungerCost: 10, coinsMin: 50, coinsMax: 72, voucherChance: 0.85,
           foodPool: ["chicken", "bbq", "sushi", "cake"],
-          startLines: [
-            "出发逛夜市啦！45 秒后{petName}一定满载而归给{ownerTitle}献宝！",
-            "夜市烤串和盲盒我来啦！{ownerTitle}乖乖等我 45 秒哦～"
-          ],
-          travelLines: [
-            "正在夜市套圈摊疯狂瞄准中，一定要给{ownerTitle}套个大奖回去！",
-            "闻到烧烤香味走不动道了，但还是记得帮{ownerTitle}带特权纸条！",
-            "在饰品摊挑了好久，觉得什么都不如{ownerTitle}好看～"
-          ]
+          startLines: ["出发逛夜市啦！45 秒后{petName}一定满载而归给{ownerTitle}献宝！", "夜市烤串和盲盒我来啦！{ownerTitle}乖乖等我 45 秒哦～"],
+          travelLines: ["正在夜市套圈摊疯狂瞄准中，一定要给{ownerTitle}套个大奖回去！", "闻到烧烤香味走不动道了，但还是记得帮{ownerTitle}带特权纸条！", "在饰品摊挑了好久，觉得什么都不如{ownerTitle}好看～"]
         },
         travel: {
-          name: "浪漫微旅行",
-          icon: "✈️",
-          durationSec: 90,
-          hungerCost: 15,
-          coinsMin: 100,
-          coinsMax: 135,
-          voucherChance: 1.0,
+          name: "浪漫微旅行", icon: "✈️", durationSec: 90, hungerCost: 15, coinsMin: 100, coinsMax: 135, voucherChance: 1.0,
           foodPool: ["hotpot", "cake", "sushi", "bento"],
-          startLines: [
-            "{petName}背上小书包开启 90 秒浪漫微旅行！沿途风景全拍给{ownerTitle}看～",
-            "出发去远方寻宝啦！等我 90 秒，带超级伴手礼和特权小票回来见{ownerTitle}！"
-          ],
-          travelLines: [
-            "坐在靠窗座位看云朵，每一朵云的形状都像{ownerTitle}在对我笑～",
-            "给{ownerTitle}寄了一张手绘明信片，落款写着：想你，马上回家！",
-            "在海边捡贝壳的时候，不小心踩到浪花湿了鞋，嘻嘻别笑我！"
-          ]
+          startLines: ["{petName}背上小书包开启 90 秒浪漫微旅行！沿途风景全拍给{ownerTitle}看～", "出发去远方寻宝啦！等我 90 秒，带超级伴手礼和特权小票回来见{ownerTitle}！"],
+          travelLines: ["坐在靠窗座位看云朵，每一朵云的形状都像{ownerTitle}在对我笑～", "给{ownerTitle}寄了一张手绘明信片，落款写着：想你，马上回家！", "在海边捡贝壳的时候，不小心踩到浪花湿了鞋，嘻嘻别笑我！"]
         }
       };
 
@@ -2129,16 +2408,16 @@
         { icon: "🌙", title: "睡前专属语音哄睡券", desc: "今晚由{petName}负责给{ownerTitle}讲故事或吹彩虹屁，直到彻底睡着。" }
       ];
 
-      // 8 个可收集彩蛋定义
+      // 8 个隐藏彩蛋（未解锁时不展示具体线索）
       const EGGS = [
-        { id: "poke5", icon: "💓", title: "痒痒肉连戳暴击", hint: "快速连戳屏幕里的小人 5 次试试？", rewardText: "💰 +30 爱心币" },
-        { id: "nightowl", icon: "🌙", title: "深夜熬夜抓包", hint: "在晚上 23:00 至凌晨 05:00 陪它互动", rewardText: "🍢 深夜烧烤 ×1" },
-        { id: "pcbgeek", icon: "👾", title: "透明紫极客情书", hint: "切到「透明紫」外壳后，连点左上角 LOVE-GOTCHI 徽章 3 次", rewardText: "💝 限定爱心便当 ×1" },
-        { id: "runaway", icon: "🧳", title: "三秒离家出走", hint: "连续点击 3 次「训一顿」看看小人怎么反应", rewardText: "💰 +40 认错私房钱" },
-        { id: "stuffed", icon: "🐡", title: "圆滚滚干饭王", hint: "在饱腹值已经 100% 时再投喂一次", rewardText: "💰 +25 爱心币" },
-        { id: "secretcode", icon: "🔐", title: "暗号接头成功", hint: "连点左上角徽章 5 次（或在设置里）输入浪漫暗号", rewardText: "💝 限定爱心便当 ×1" },
-        { id: "starwish", icon: "🌠", title: "暖屏流星夜话", hint: "开启「🌙 暖屏」背光后，点击屏幕上方天空触发许愿", rewardText: "🍰 草莓蛋糕 ×1" },
-        { id: "maxbond", icon: "💍", title: "永久买断终极彩蛋", hint: "将「开心」与「乖巧」双双养到 100%", rewardText: "💍 永久买断证书" }
+        { id: "poke5", icon: "💓", title: "痒痒肉连戳暴击", hint: "快速连戳屏幕小人 5 次", rewardText: "💰 +30 爱心币" },
+        { id: "nightowl", icon: "🌙", title: "深夜熬夜抓包", hint: "深夜 23:00–05:00 陪伴互动", rewardText: "🍢 深夜烧烤 ×1" },
+        { id: "pcbgeek", icon: "👾", title: "透明紫极客情书", hint: "透明紫机身下触发极客表白", rewardText: "💝 限定爱心便当 ×1" },
+        { id: "runaway", icon: "🧳", title: "三秒离家出走", hint: "连续训了小人三次", rewardText: "💰 +40 认错私房钱" },
+        { id: "stuffed", icon: "🐡", title: "圆滚滚干饭王", hint: "满饱腹时继续投喂变圆滚滚", rewardText: "💰 +25 爱心币" },
+        { id: "secretcode", icon: "🔐", title: "暗号接头成功", hint: "对上了你们的专属浪漫暗号", rewardText: "💝 限定爱心便当 ×1" },
+        { id: "starwish", icon: "🌠", title: "暖屏流星夜话", hint: "在暖光屏下点亮了夜空流星", rewardText: "🍰 草莓蛋糕 ×1" },
+        { id: "maxbond", icon: "💍", title: "永久买断终极彩蛋", hint: "开心与乖巧双双养到 100%", rewardText: "💍 永久买断证书" }
       ];
 
       const RANKS = [
@@ -2155,15 +2434,15 @@
         "如果{ownerTitle}现在有点累，把手机贴近一点，{petName}给你无线充个电 ⚡",
         "报告{ownerTitle}！刚刚大脑放空了三秒，满脑子还是你的名字。",
         "今天天气怎么样不重要，{ownerTitle}开心才是最重要的头等大事！",
-        "小声问一句：{ownerTitle}一会儿要不要点「🎈 放风」让我去给你挣点奶茶钱？",
+        "小声问一句：{ownerTitle}一会儿要不要点「🕹️ 街机」和我一起接奶茶赚币？",
         "刚刚偷偷算了一卦，今天{ownerTitle}的好运指数高达 999%！",
         "{petName}今天乖不乖？要是觉得不够乖，可以点「🤚 摸头」夸夸我～",
         "不管是晴天还是下雨，只要{ownerTitle}点开这台掌机，{petName}都会第一时间冒泡！",
-        "随时可以点右上角 📸 给我拍一张拍立得纪念照发朋友圈炫耀！"
+        "赚了爱心币可以点「🏠 装扮」给我的像素小屋添一只小猫咪和星星灯串哦！"
       ];
 
       let state = loadState();
-      let animState = "idle"; // idle | eat | pat | scold | walk | poke | neglect | party | stuffed | runaway | codeRain
+      let animState = "idle";
       let animTimer = 0;
       let animFoodIcon = "🧋";
       let lastInteractAt = Date.now();
@@ -2179,6 +2458,22 @@
       let shootingStar = null;
       let audioCtx = null;
       let activeBagTab = "vouchers";
+      let activeShopTab = "decor";
+
+      // 街机模式状态（接奶茶、躲香菜）
+      const arcade = {
+        active: false,
+        ended: false,
+        playerX: 160,
+        targetX: 160,
+        score: 0,
+        timeLeft: 20,
+        endAt: 0,
+        items: [],
+        spawnCd: 0,
+        hitFlash: 0,
+        floatingTexts: []
+      };
 
       const $ = (id) => document.getElementById(id);
       const canvas = $("petCanvas");
@@ -2187,7 +2482,7 @@
       function loadState() {
         let saved = {};
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("love_gotchi_2026_deluxe_v5");
           if (raw) saved = JSON.parse(raw);
         } catch (e) {}
 
@@ -2195,6 +2490,19 @@
         merged.foodStock = Object.assign({}, DEFAULT_STATE.foodStock, saved.foodStock || {});
         if (!Array.isArray(merged.bag)) merged.bag = [];
         if (!Array.isArray(merged.eggs)) merged.eggs = [];
+        if (!Array.isArray(merged.ownedDecor)) merged.ownedDecor = [];
+        if (!Array.isArray(merged.activeDecor)) merged.activeDecor = [];
+        if (!Array.isArray(merged.ownedOutfits)) merged.ownedOutfits = [];
+
+        // 连续云养天数统计
+        const today = getTodayKey();
+        if (!merged.lastVisitDate) {
+          merged.lastVisitDate = today;
+          merged.daysCount = Math.max(1, merged.daysCount || 1);
+        } else if (merged.lastVisitDate !== today) {
+          merged.daysCount = (merged.daysCount || 1) + 1;
+          merged.lastVisitDate = today;
+        }
 
         try {
           const params = new URLSearchParams(window.location.search);
@@ -2269,11 +2577,11 @@
 
       function getTimeGreeting() {
         const h = new Date().getHours();
-        if (h >= 5 && h < 10) return "早安{ownerTitle}！{petName}已经刷好牙在屏幕里等你投喂早餐啦 ☀️";
-        if (h >= 10 && h < 14) return "午饭时间到啦{ownerTitle}！快点「🍔 投喂」或者派{petName}出门赚点饭钱～";
+        if (h >= 5 && h < 10) return "早安{ownerTitle}！今天是云养第 " + state.daysCount + " 天，记得抽支「🔮 每日签」哦 ☀️";
+        if (h >= 10 && h < 14) return "午饭时间到啦{ownerTitle}！快点「🍔 投喂」或者玩局「🕹️ 街机」接奶茶～";
         if (h >= 14 && h < 18) return "下午茶犯困了吗{ownerTitle}？摸摸{petName}的头提提神吧 ☕";
-        if (h >= 18 && h < 23) return "晚上好{ownerTitle}！忙碌了一天，{petName}随时待命陪你解闷哦 ✨";
-        return "夜深啦{ownerTitle}！{petName}穿着小睡帽陪你守夜，但还是提醒你早点休息呀 🌙";
+        if (h >= 18 && h < 23) return "晚上好{ownerTitle}！忙碌了一天，{petName}随时待命陪你解闷，睡前还能点「🛌 哄睡」哦 ✨";
+        return "夜深啦{ownerTitle}！{petName}穿着小睡帽陪你守夜，困了就点「🛌 哄睡」一起盖被子吧 🌙";
       }
 
       // 8-bit 音效合成器
@@ -2328,6 +2636,15 @@
         } else if (kind === "coin") {
           playTone(987, 0.06, "square", 0, 0.05);
           playTone(1318, 0.14, "square", 0.07, 0.055);
+        } else if (kind === "catch") {
+          playTone(880, 0.05, "triangle", 0, 0.07);
+          playTone(1174, 0.08, "triangle", 0.05, 0.07);
+        } else if (kind === "bonk") {
+          playTone(200, 0.09, "sawtooth", 0, 0.06);
+          playTone(130, 0.12, "sawtooth", 0.08, 0.06);
+        } else if (kind === "lullaby") {
+          const notes = [523, 659, 587, 494, 523];
+          notes.forEach((n, i) => playTone(n, 0.24, "sine", i * 0.22, 0.065));
         } else if (kind === "shutter") {
           playTone(980, 0.04, "triangle", 0, 0.06);
           playTone(520, 0.06, "square", 0.05, 0.04);
@@ -2359,7 +2676,6 @@
         lastChatterAt = Date.now();
       }
 
-      // 彩蛋解锁引擎
       function unlockEgg(eggId, bonusFn) {
         const def = EGGS.find((e) => e.id === eggId);
         if (!def) return false;
@@ -2369,7 +2685,7 @@
           if (typeof bonusFn === "function") bonusFn();
           playSfx("egg");
           haptic([20, 35, 20]);
-          showToast(`🥚 发现新彩蛋【${def.title}】！奖励：${def.rewardText}`);
+          showToast(`🥚 解锁新收集【${def.title}】！奖励：${def.rewardText}`);
           saveState();
           updateUI();
         }
@@ -2385,6 +2701,8 @@
       }
 
       function getMoodLabel() {
+        if (arcade.active) return "接奶茶街机中";
+        if (state.sleeping) return "盖被子安睡中";
         if (state.outing) return `${TRIPS[state.outing.type]?.name || "放风"}中`;
         if (animState === "eat") return "大口干饭中";
         if (animState === "stuffed") return "吃撑打饱嗝";
@@ -2417,7 +2735,7 @@
         const lv = Math.floor(state.actions / 5) + 1;
         $("lcdHeader").textContent = `♥ ${state.petName} · ${getMoodLabel()}`;
         $("lcdMeta").textContent = `LV.${lv} · 🥚${state.eggs.length}/${EGGS.length}`;
-        $("bondRank").textContent = getRankTitle(lv);
+        $("bondRank").textContent = `第${state.daysCount}天 · ${getRankTitle(lv)}`;
         $("coinVal").textContent = state.coins;
         $("feedTitle").textContent = `🍽️ 冰箱 · 💰${state.coins}`;
 
@@ -2431,15 +2749,24 @@
         $("btnSound").textContent = state.soundOn ? "🔊" : "🔇";
 
         const bagBadge = $("bagCount");
-        const totalItems = state.bag.length;
-        bagBadge.textContent = totalItems;
-        bagBadge.classList.toggle("show", totalItems > 0);
+        bagBadge.textContent = state.bag.length;
+        bagBadge.classList.toggle("show", state.bag.length > 0);
 
         $("btnOpenCert").classList.toggle("show", state.certUnlocked);
         $("footerHint").style.display = state.certUnlocked ? "none" : "inline";
 
-        // 外出按钮状态
         $("btnWalk").textContent = state.outing ? "⏳ 放风中" : "🎈 放风";
+
+        // 每日签未抽红点
+        const todayDrawn = state.lastFortuneDate === getTodayKey();
+        $("fortuneDot").classList.toggle("show", !todayDrawn);
+
+        // 哄睡模式视觉同步
+        $("lcdScreen").classList.toggle("sleep-dim", state.sleeping && !arcade.active);
+        $("ledDot").classList.toggle("sleeping", state.sleeping);
+        $("btnSleep").textContent = state.sleeping ? "☀️ 叫醒" : "🛌 哄睡";
+        $("btnSleep").classList.toggle("active-sleep", state.sleeping);
+
         updateOutingHud();
       }
 
@@ -2492,22 +2819,14 @@
 
       function spawnFireworks() {
         const centers = [
-          { x: 66, y: 46 },
-          { x: 254, y: 44 },
-          { x: 160, y: 32 },
-          { x: 96, y: 74 },
-          { x: 224, y: 70 }
+          { x: 66, y: 46 }, { x: 254, y: 44 }, { x: 160, y: 32 }, { x: 96, y: 74 }, { x: 224, y: 70 }
         ];
         centers.forEach((c, idx) => {
           for (let i = 0; i < 14; i++) {
             const angle = (Math.PI * 2 * i) / 14;
             const speed = 1.2 + Math.random() * 1.5;
             fireworks.push({
-              x: c.x,
-              y: c.y,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              life: 46 + idx * 12
+              x: c.x, y: c.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 46 + idx * 12
             });
           }
         });
@@ -2519,7 +2838,379 @@
         $("rpsDrawer").classList.remove("open");
       }
 
-      // ========== 投喂冰箱（库存 + 条件解锁 + 补货） ==========
+      function ensureAwakeForAction(msg) {
+        if (arcade.active) {
+          showToast("🕹️ 正在玩街机中，先点右上角退出再操作哦");
+          return false;
+        }
+        if (state.sleeping) {
+          playSfx("click");
+          say(msg || "{petName}正在香香地睡觉呢 💤 先点「☀️ 叫醒」再一起玩吧～");
+          return false;
+        }
+        return true;
+      }
+
+      // ========== 1. 像素街机小游戏：接奶茶 · 躲香菜 ==========
+      function startArcade() {
+        if (state.outing) {
+          showToast("🎈 小人正在外面放风，回来再玩街机哦");
+          return;
+        }
+        if (state.sleeping) {
+          toggleSleep(true);
+        }
+        closeAllDrawers();
+        haptic(14);
+        playSfx("walk");
+        arcade.active = true;
+        arcade.ended = false;
+        arcade.playerX = 160;
+        arcade.targetX = 160;
+        arcade.score = 0;
+        arcade.timeLeft = 20;
+        arcade.endAt = Date.now() + 20000;
+        arcade.items = [];
+        arcade.spawnCd = 16;
+        arcade.hitFlash = 0;
+        arcade.floatingTexts = [];
+
+        $("speechBubble").classList.add("hidden");
+        $("arcadeResult").classList.remove("show");
+        $("arcadeHud").classList.add("show");
+        updateArcadeHud();
+        updateUI();
+        showToast("🕹️ 左右滑动或点屏幕两侧：接🧋🍓💖 躲🌿⏰💼！");
+      }
+
+      function updateArcadeHud() {
+        $("arcadeStats").textContent = `⏱️ ${arcade.timeLeft}s · ⭐ ${arcade.score}分 · 🏆 ${state.arcadeBest}`;
+      }
+
+      function finishArcade() {
+        arcade.ended = true;
+        const earned = Math.max(10, Math.floor(arcade.score / 3));
+        state.coins += earned;
+        state.happy = clamp(state.happy + 10);
+        state.actions += 1;
+
+        let extraMsg = "";
+        if (arcade.score > state.arcadeBest) {
+          state.arcadeBest = arcade.score;
+          extraMsg += " 🏆 刷新最高分！";
+        }
+        if (arcade.score >= 120 && !state.arcadeRewardClaimed) {
+          state.arcadeRewardClaimed = true;
+          state.foodStock.milktea = (state.foodStock.milktea || 0) + 1;
+          extraMsg += " 🎁 满120分送🧋奶茶×1！";
+        }
+
+        playSfx(arcade.score >= 80 ? "fanfare" : "coin");
+        haptic([15, 25, 15]);
+        $("arcadeResTitle").textContent = arcade.score >= 120 ? "🏆 街机大神！" : "🕹️ 本局结束！";
+        $("arcadeResSub").textContent = `本局得分 ${arcade.score} · 赚到 💰+${earned} 爱心币${extraMsg}`;
+        $("arcadeResult").classList.add("show");
+        saveState();
+        updateUI();
+        checkCertificateUnlock();
+      }
+
+      function exitArcade() {
+        arcade.active = false;
+        arcade.ended = false;
+        $("arcadeHud").classList.remove("show");
+        $("arcadeResult").classList.remove("show");
+        $("speechBubble").classList.remove("hidden");
+        lastInteractAt = Date.now();
+        say(`街机玩得好过瘾！{ownerTitle}刚才一共拿了 ${arcade.score} 分，{petName}佩服得五体投地～`);
+        updateUI();
+      }
+
+      function updateArcadeFrame(pal) {
+        if (!arcade.ended) {
+          const leftMs = arcade.endAt - Date.now();
+          const sec = Math.max(0, Math.ceil(leftMs / 1000));
+          if (sec !== arcade.timeLeft) {
+            arcade.timeLeft = sec;
+            updateArcadeHud();
+          }
+          if (leftMs <= 0) {
+            finishArcade();
+          }
+
+          // 平滑移动角色
+          arcade.playerX += (arcade.targetX - arcade.playerX) * 0.24;
+          arcade.playerX = Math.max(30, Math.min(290, arcade.playerX));
+
+          // 生成掉落物
+          arcade.spawnCd--;
+          if (arcade.spawnCd <= 0) {
+            arcade.spawnCd = randInt(16, 26);
+            const isBad = Math.random() < 0.34;
+            const goodPool = [
+              { icon: "🧋", pts: 12 },
+              { icon: "🍓", pts: 15 },
+              { icon: "💖", pts: 20 }
+            ];
+            const badPool = [
+              { icon: "🌿", pts: -10 },
+              { icon: "⏰", pts: -10 },
+              { icon: "💼", pts: -15 }
+            ];
+            const spec = pick(isBad ? badPool : goodPool);
+            arcade.items.push({
+              x: randInt(24, 296),
+              y: 44,
+              vy: 2.2 + Math.random() * 1.4,
+              icon: spec.icon,
+              pts: spec.pts,
+              bad: isBad
+            });
+          }
+
+          // 更新掉落物与碰撞
+          for (let i = arcade.items.length - 1; i >= 0; i--) {
+            const it = arcade.items[i];
+            it.y += it.vy;
+            if (it.y > 142 && it.y < 186 && Math.abs(it.x - arcade.playerX) < 28) {
+              arcade.score = Math.max(0, arcade.score + it.pts);
+              if (it.bad) {
+                arcade.hitFlash = 14;
+                playSfx("bonk");
+                haptic(24);
+                arcade.floatingTexts.push({ x: it.x, y: 148, txt: `${it.pts}`, life: 28 });
+              } else {
+                playSfx("catch");
+                arcade.floatingTexts.push({ x: it.x, y: 148, txt: `+${it.pts}`, life: 28 });
+              }
+              updateArcadeHud();
+              arcade.items.splice(i, 1);
+            } else if (it.y > 215) {
+              arcade.items.splice(i, 1);
+            }
+          }
+        }
+
+        if (arcade.hitFlash > 0) arcade.hitFlash--;
+
+        // 绘制街机画面
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // 地面线
+        ctx.globalAlpha = 0.25;
+        for (let gx = 4; gx < 316; gx += 12) pxRect(gx, 194, 6, 2, pal.dark);
+        ctx.globalAlpha = 1;
+
+        // 掉落物品
+        ctx.font = "18px sans-serif";
+        ctx.textAlign = "center";
+        arcade.items.forEach((it) => {
+          ctx.fillText(it.icon, it.x, it.y);
+        });
+
+        // 飘字
+        ctx.font = "bold 12px monospace";
+        ctx.fillStyle = pal.dark;
+        for (let i = arcade.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = arcade.floatingTexts[i];
+          ft.y -= 1.2;
+          ft.life--;
+          ctx.fillText(ft.txt, ft.x, ft.y);
+          if (ft.life <= 0) arcade.floatingTexts.splice(i, 1);
+        }
+        ctx.textAlign = "left";
+
+        // 迷你版角色在下方接东西
+        ctx.save();
+        ctx.translate(arcade.playerX, 166);
+        ctx.scale(0.68, 0.68);
+        if (arcade.hitFlash > 0 && arcade.hitFlash % 4 < 2) {
+          ctx.globalAlpha = 0.45;
+        }
+        drawCharacterCore(frameTick, pal, true);
+        ctx.restore();
+      }
+
+      // ========== 2. 像素小屋装扮商店 ==========
+      function openShopModal(tab = "decor") {
+        playSfx("click");
+        activeShopTab = tab;
+        renderShopModal();
+        openModal("shopModal");
+      }
+
+      function renderShopModal() {
+        $("shopCoinVal").textContent = state.coins;
+        $("tabDecor").classList.toggle("active", activeShopTab === "decor");
+        $("tabOutfits").classList.toggle("active", activeShopTab === "outfits");
+
+        const grid = $("shopGrid");
+        grid.innerHTML = "";
+        const items = activeShopTab === "decor" ? SHOP_DECOR : SHOP_OUTFITS;
+
+        items.forEach((item) => {
+          const isDecor = activeShopTab === "decor";
+          const owned = isDecor ? state.ownedDecor.includes(item.id) : state.ownedOutfits.includes(item.id);
+          const equipped = isDecor ? state.activeDecor.includes(item.id) : state.activeOutfit === item.id;
+
+          const card = document.createElement("div");
+          card.className = "shop-card" + (equipped ? " equipped" : "");
+
+          let btnClass = "shop-action-btn";
+          let btnLabel = `💰 ${item.price} 购买`;
+          if (owned) {
+            btnClass += equipped ? " on" : " owned";
+            btnLabel = equipped ? (isDecor ? "✓ 已摆放（点收起）" : "✓ 穿戴中（点脱下）") : (isDecor ? "摆放进房间" : "立即换上");
+          }
+
+          card.innerHTML = `
+            <div>
+              <div class="shop-top"><span>${item.icon}</span><span>${item.name}</span></div>
+              <div class="shop-desc">${item.desc}</div>
+            </div>
+            <button class="${btnClass}">${btnLabel}</button>
+          `;
+
+          card.querySelector("button").addEventListener("click", () => {
+            if (!owned) {
+              if (state.coins < item.price) {
+                playSfx("scold");
+                showToast(`💰 爱心币不够啦（差 ${item.price - state.coins}）！去玩街机或放风赚币吧`);
+                return;
+              }
+              state.coins -= item.price;
+              if (isDecor) {
+                state.ownedDecor.push(item.id);
+                if (!state.activeDecor.includes(item.id)) state.activeDecor.push(item.id);
+              } else {
+                state.ownedOutfits.push(item.id);
+                state.activeOutfit = item.id;
+              }
+              playSfx("fanfare");
+              haptic(18);
+              showToast(`🎉 购入【${item.name}】并已装扮进掌机！`);
+              say(`哇！谢谢{ownerTitle}买的新礼物【${item.name}】，{petName}的小屋越来越豪华啦～`);
+            } else {
+              playSfx("click");
+              if (isDecor) {
+                if (equipped) {
+                  state.activeDecor = state.activeDecor.filter((x) => x !== item.id);
+                } else {
+                  state.activeDecor.push(item.id);
+                }
+              } else {
+                state.activeOutfit = equipped ? "" : item.id;
+              }
+            }
+            saveState();
+            updateUI();
+            renderShopModal();
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // ========== 6. 每日恋爱签 & 连续云养天数 ==========
+      function openFortuneModal() {
+        playSfx("click");
+        renderFortuneModal();
+        openModal("fortuneModal");
+      }
+
+      function renderFortuneModal() {
+        const today = getTodayKey();
+        const drawn = state.lastFortuneDate === today && state.todayFortune;
+        $("streakDays").textContent = `第 ${state.daysCount} 天`;
+        $("fortuneStatusTag").textContent = drawn ? "✅ 今日已打卡" : "🎁 抽签领 💰+35";
+
+        const body = $("fortuneBody");
+        if (!drawn) {
+          body.innerHTML = `
+            <div class="fortune-slip">
+              <div style="font-size:38px;margin-bottom:6px;">🎋</div>
+              <div class="fortune-poem">摇一支今日专属恋爱签<br/>查看今天与 ${escapeHtml(state.petName)} 的浪漫运势！</div>
+              <div style="font-size:11.5px;color:#7a6a5a;">每日首次抽签自动打卡，赠送 💰+35 爱心币与开心值 +8</div>
+            </div>
+            <button class="primary-btn" id="btnDrawFortune">🔮 摇一支今日恋爱签！</button>
+          `;
+          $("btnDrawFortune").addEventListener("click", drawDailyFortune);
+        } else {
+          const f = state.todayFortune;
+          body.innerHTML = `
+            <div class="fortune-slip">
+              <span class="fortune-rank">${escapeHtml(f.rank)} · ${today}</span>
+              <div class="fortune-poem">${escapeHtml(fmt(f.poem))}</div>
+              <div class="fortune-yiji">
+                <div class="yiji-box"><b>✅ 今日宜</b><br/>${escapeHtml(fmt(f.yi))}</div>
+                <div class="yiji-box"><b>🚫 今日忌</b><br/>${escapeHtml(fmt(f.ji))}</div>
+              </div>
+              <div style="margin-top:10px;font-size:11.5px;font-weight:800;color:#7b5c43;">
+                今日幸运美食：${escapeHtml(f.luckyFood)} · 幸运数字：${f.luckyNum}
+              </div>
+            </div>
+            <button class="primary-btn" id="btnCloseFortuneInner">收下今日好运 ✨</button>
+          `;
+          $("btnCloseFortuneInner").addEventListener("click", () => closeModal("fortuneModal"));
+        }
+      }
+
+      function drawDailyFortune() {
+        const today = getTodayKey();
+        const picked = pick(FORTUNES);
+        state.lastFortuneDate = today;
+        state.todayFortune = Object.assign({}, picked, { luckyNum: randInt(1, 99) });
+        state.coins += 35;
+        state.happy = clamp(state.happy + 8);
+        state.actions += 1;
+        playSfx("fanfare");
+        haptic([14, 24, 14]);
+        spawnParticles("spark", 10);
+        say(`🔮 今日抽中【${picked.rank}】！已领打卡奖励 💰+35 爱心币～`);
+        showToast(`🔮 打卡成功！抽中【${picked.rank}】，💰+35`);
+        saveState();
+        updateUI();
+        renderFortuneModal();
+        checkCertificateUnlock();
+      }
+
+      // ========== 7. 晚安哄睡仪式模式 ==========
+      function toggleSleep(silent = false) {
+        if (arcade.active) {
+          showToast("🕹️ 先退出街机再哄睡哦");
+          return;
+        }
+        if (state.outing) {
+          showToast("🎈 小人还在外面放风呢，喊回来才能盖被子睡觉！");
+          return;
+        }
+        closeAllDrawers();
+        haptic(14);
+        state.sleeping = !state.sleeping;
+        if (state.sleeping) {
+          animState = "idle";
+          playSfx("lullaby");
+          if (!silent) {
+            say(pick(GOODNIGHT_LINES));
+            showToast("🛌 已进入晚安哄睡模式，晚安好梦 🌙");
+          }
+        } else {
+          state.happy = clamp(state.happy + 10);
+          state.obey = clamp(state.obey + 5);
+          playSfx("pat");
+          setAnim("pat", 95);
+          spawnParticles("heart", 8);
+          if (!silent) {
+            say(pick(WAKEUP_LINES));
+            showToast("☀️ 叫醒成功！元气值已恢复");
+          }
+        }
+        saveState();
+        updateUI();
+        checkCertificateUnlock();
+      }
+
+      // ========== 投喂冰箱 ==========
       function renderFeedDrawer() {
         const grid = $("feedGrid");
         grid.innerHTML = "";
@@ -2559,6 +3250,7 @@
       }
 
       function openFeedDrawer() {
+        if (!ensureAwakeForAction()) return;
         if (state.outing) {
           playSfx("click");
           say("{petName}还在外面放风呢！等倒计时结束或点上方「📣 喊回来」再喂吧～");
@@ -2579,7 +3271,7 @@
         if (stock <= 0) {
           if (food.secret) {
             playSfx("scold");
-            showToast("💝 限定便当买不到哦！触发彩蛋或浪漫微旅行掉落");
+            showToast("💝 限定便当买不到哦，靠奇遇或浪漫微旅行掉落！");
             return;
           }
           if (!unlocked) {
@@ -2589,17 +3281,15 @@
           }
           if (state.coins < price) {
             playSfx("scold");
-            showToast(`💰 爱心币不足（需 ${price}）！点「✊ 猜拳赚币」或摸头/放风赚币`);
+            showToast(`💰 爱心币不足（需 ${price}）！点「🕹️ 街机」或「✊ 猜拳赚币」赚币`);
             return;
           }
-          // 扣钱补货并直接投喂
           state.coins -= price;
           playSfx("coin");
         } else {
           state.foodStock[food.key] = stock - 1;
         }
 
-        // 执行投喂
         haptic(16);
         closeAllDrawers();
         scoldStreak = 0;
@@ -2633,6 +3323,7 @@
 
       // ========== 放风定时系统 ==========
       function openWalkDrawer() {
+        if (!ensureAwakeForAction()) return;
         haptic(12);
         playSfx("click");
         if (state.outing) {
@@ -2659,11 +3350,7 @@
         state.actions += 1;
         const now = Date.now();
         state.outing = {
-          type: tripKey,
-          name: trip.name,
-          startAt: now,
-          endAt: now + trip.durationSec * 1000,
-          durationSec: trip.durationSec
+          type: tripKey, name: trip.name, startAt: now, endAt: now + trip.durationSec * 1000, durationSec: trip.durationSec
         };
         lastInteractAt = now;
         playSfx("walk");
@@ -2694,8 +3381,6 @@
           state.obey = clamp(state.obey + 9);
 
           const lootParts = [`💰+${earned}`];
-
-          // 掉落美食库存
           const foodKey = pick(trip.foodPool);
           const foodObj = FOODS.find((f) => f.key === foodKey);
           if (foodObj) {
@@ -2703,7 +3388,6 @@
             lootParts.push(`${foodObj.icon}${foodObj.name}×1`);
           }
 
-          // 掉落特权小票
           let voucherMsg = "";
           if (Math.random() <= trip.voucherChance) {
             const tpl = pick(VOUCHERS);
@@ -2713,10 +3397,7 @@
               String(now.getDate()).padStart(2, "0") + "-" +
               String(Math.floor(100 + Math.random() * 900));
             const item = {
-              id: code,
-              icon: tpl.icon,
-              title: tpl.title,
-              desc: tpl.desc,
+              id: code, icon: tpl.icon, title: tpl.title, desc: tpl.desc,
               time: `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
             };
             state.bag.unshift(item);
@@ -2740,7 +3421,7 @@
 
       function updateOutingHud() {
         const hud = $("outingHud");
-        if (!state.outing) {
+        if (!state.outing || arcade.active) {
           hud.classList.remove("show");
           return;
         }
@@ -2759,6 +3440,7 @@
 
       // ========== 猜拳赚饭钱 ==========
       function openRpsDrawer() {
+        if (!ensureAwakeForAction()) return;
         if (state.outing) {
           showToast("🎈 小人正在外面放风，回来再猜拳哦");
           return;
@@ -2773,19 +3455,15 @@
       function playRps(playerChoice) {
         haptic(14);
         const map = { rock: "✊石头", scissors: "✌️剪刀", paper: "🖐️布" };
-        const keys = ["rock", "scissors", "paper"];
-        const petChoice = pick(keys);
+        const petChoice = pick(["rock", "scissors", "paper"]);
 
         let result = "draw";
         if (
           (playerChoice === "rock" && petChoice === "scissors") ||
           (playerChoice === "scissors" && petChoice === "paper") ||
           (playerChoice === "paper" && petChoice === "rock")
-        ) {
-          result = "win";
-        } else if (playerChoice !== petChoice) {
-          result = "lose";
-        }
+        ) result = "win";
+        else if (playerChoice !== petChoice) result = "lose";
 
         state.actions += 1;
         if (result === "win") {
@@ -2824,6 +3502,7 @@
 
       // ========== 摸头 / 训一顿 / 戳戳 ==========
       function doPat() {
+        if (!ensureAwakeForAction()) return;
         if (state.outing) {
           playSfx("click");
           say("{petName}还在外面放风呢！等它回来再疯狂摸头吧～");
@@ -2842,7 +3521,6 @@
         spawnParticles("heart", 10);
         playSfx("pat");
 
-        // 摸头概率掉落零食
         let bonusMsg = "";
         if (state.patCount === 3) {
           state.foodStock.cake = (state.foodStock.cake || 0) + 1;
@@ -2869,6 +3547,7 @@
       }
 
       function doScold() {
+        if (!ensureAwakeForAction()) return;
         if (state.outing) {
           playSfx("click");
           say("{petName}正在外面乖乖跑腿呢，先别隔空训我嘛{ownerTitle}～");
@@ -2908,7 +3587,11 @@
       }
 
       function doPoke(e) {
-        if (document.querySelector(".lcd-drawer.open")) return;
+        if (arcade.active || document.querySelector(".lcd-drawer.open")) return;
+        if (state.sleeping) {
+          toggleSleep();
+          return;
+        }
         if (state.outing) {
           playSfx("click");
           const trip = TRIPS[state.outing.type] || TRIPS.stroll;
@@ -2916,7 +3599,6 @@
           return;
         }
 
-        // 检查是否点击了暖屏天空区域（触发流星彩蛋）
         const rect = $("canvasStage").getBoundingClientRect();
         const relY = e ? (e.clientY - rect.top) / rect.height : 0.6;
         if (state.lcdWarm && relY < 0.34) {
@@ -2934,11 +3616,8 @@
 
         haptic(10);
         const now = Date.now();
-        if (now - lastPokeAt < 1800) {
-          pokeCombo++;
-        } else {
-          pokeCombo = 1;
-        }
+        if (now - lastPokeAt < 1800) pokeCombo++;
+        else pokeCombo = 1;
         lastPokeAt = now;
 
         state.happy = clamp(state.happy + 4);
@@ -2970,22 +3649,20 @@
         checkCertificateUnlock();
       }
 
-      // 顶部品牌徽章彩蛋点击（透明紫 3 连点 / 任意外壳 5 连点开暗号）
+      // 品牌徽章隐藏触发
       function onBrandClick() {
         const now = Date.now();
-        if (now - lastBrandClickAt < 1500) {
-          brandClicks++;
-        } else {
-          brandClicks = 1;
-        }
+        if (now - lastBrandClickAt < 1500) brandClicks++;
+        else brandClicks = 1;
         lastBrandClickAt = now;
         playSfx("click");
         haptic(8);
 
         if (state.theme === "purple" && brandClicks === 3) {
+          if (state.sleeping) state.sleeping = false;
           setAnim("codeRain", 170);
           spawnFireworks();
-          say("👾 极客彩蛋启动：while(alive) { love(" + state.ownerTitle + "); } — 已塞入隐藏【限定爱心便当】！");
+          say("👾 while(alive) { love(" + state.ownerTitle + "); } — 已塞入隐藏【限定爱心便当】！");
           unlockEgg("pcbgeek", () => {
             state.foodStock.bento = (state.foodStock.bento || 0) + 1;
           });
@@ -2995,7 +3672,6 @@
         }
       }
 
-      // 暗号验证彩蛋
       function openSecretModal() {
         $("secretCodeInput").value = "";
         openModal("secretModal");
@@ -3003,20 +3679,17 @@
 
       function submitSecretCode() {
         const val = $("secretCodeInput").value.trim().toLowerCase();
-        if (!val) {
-          showToast("先输入一个暗号呀～");
-          return;
-        }
+        if (!val) { showToast("先输入一个暗号呀～"); return; }
         const loveKeys = ["520", "1314", "想你", "贴贴", "我爱你", "亲亲", "爱你", "宝宝", "老婆", "老公", "干饭", "love"];
-        const matched = loveKeys.some((k) => val.includes(k));
-        if (matched) {
+        if (loveKeys.some((k) => val.includes(k))) {
           closeModal("secretModal");
+          if (state.sleeping) state.sleeping = false;
           setAnim("party", 180);
           spawnFireworks();
           playSfx("fanfare");
           if (val.includes("干饭")) {
             state.foodStock.hotpot = (state.foodStock.hotpot || 0) + 1;
-            say("🍲 暗号「干饭」核验通过！冰箱空降一份【九宫格火锅】给{ownerTitle}和{petName}开荤！");
+            say("🍲 暗号「干饭」核验通过！冰箱空降一份【热辣火锅】给{ownerTitle}和{petName}开荤！");
           } else {
             say(`🔐 暗号「${val}」对上啦！{petName}心跳漏拍三秒，偷偷往冰箱藏了【💝 限定爱心便当】～`);
           }
@@ -3055,20 +3728,19 @@
         $("polaroidCaption").textContent = `♥ ${state.petName} · ${getMoodLabel()}`;
         const now = new Date();
         const ts = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}  ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        $("polaroidMeta").textContent = `FOR ${state.ownerTitle} · ${ts}`;
+        $("polaroidMeta").textContent = `DAY ${state.daysCount} · FOR ${state.ownerTitle} · ${ts}`;
         openModal("polaroidModal");
       }
 
-      // 弹窗控制
       function openModal(id) { $(id).classList.add("open"); }
       function closeModal(id) { $(id).classList.remove("open"); }
 
       function syncChipSelection(containerId, attr, activeVal) {
-        const nodes = $(containerId).querySelectorAll(`[${attr}]`);
-        nodes.forEach((n) => n.classList.toggle("active", n.getAttribute(attr) === activeVal));
+        $(containerId).querySelectorAll(`[${attr}]`).forEach((n) => {
+          n.classList.toggle("active", n.getAttribute(attr) === activeVal);
+        });
       }
 
-      // 快捷改名弹窗
       let tempAdoptAcc = state.accessory;
       function openAdoptionModal() {
         playSfx("click");
@@ -3086,13 +3758,11 @@
         saveState();
         closeModal("adoptionModal");
         playSfx("pat");
-        setAnim("pat", 95);
-        spawnParticles("heart", 8);
+        if (!state.sleeping) { setAnim("pat", 95); spawnParticles("heart", 8); }
         say("档案更新好啦！{ownerTitle}你好呀，以后{petName}就是你的专属电子对象～");
         updateUI();
       }
 
-      // 设置弹窗
       let tempSetAcc = state.accessory;
       let tempSetTheme = state.theme;
       function openSettingsModal() {
@@ -3148,16 +3818,11 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("🔗 已复制专属定制链接！");
-        } catch (e) {
-          prompt("请手动复制下方专属定制链接：", text);
-        }
+        try { document.execCommand("copy"); showToast("🔗 已复制专属定制链接！"); }
+        catch (e) { prompt("请手动复制下方专属定制链接：", text); }
         document.body.removeChild(ta);
       }
 
-      // 背包 & 彩蛋图鉴弹窗
       function switchBagTab(tab) {
         activeBagTab = tab;
         $("tabVouchers").classList.toggle("active", tab === "vouchers");
@@ -3168,9 +3833,8 @@
 
       function openBagModal(defaultTab = "vouchers") {
         playSfx("click");
-        $("tabEggs").textContent = `🥚 彩蛋图鉴 (${state.eggs.length}/${EGGS.length})`;
+        $("tabEggs").textContent = `🥚 收集图鉴 (${state.eggs.length}/${EGGS.length})`;
 
-        // 渲染特权纸条
         const list = $("bagList");
         list.innerHTML = "";
         if (!state.bag.length) {
@@ -3194,7 +3858,6 @@
           });
         }
 
-        // 渲染彩蛋图鉴
         const eggList = $("eggList");
         eggList.innerHTML = "";
         EGGS.forEach((egg) => {
@@ -3204,7 +3867,7 @@
           div.innerHTML = `
             <span class="egg-icon">${unlocked ? egg.icon : "🥚"}</span>
             <div>
-              <div class="egg-title">${unlocked ? egg.title : "？？？未发现彩蛋"} ${unlocked ? `<span style="color:#ff5285;font-size:11px;">✓ ${egg.rewardText}</span>` : ""}</div>
+              <div class="egg-title">${unlocked ? egg.title : "？？？未发现惊喜"} ${unlocked ? `<span style="color:#ff5285;font-size:11px;">✓ ${egg.rewardText}</span>` : ""}</div>
               <div class="egg-desc">${unlocked ? `已触发：${egg.hint}` : `尚未解锁，留待你们慢慢发掘 ✨`}</div>
             </div>
           `;
@@ -3245,8 +3908,8 @@
           <hr class="receipt-divider" />
           <div class="receipt-row"><span>买断人</span><span>${escapeHtml(state.ownerTitle)}</span></div>
           <div class="receipt-row"><span>归属电子对象</span><span>${escapeHtml(state.petName)}</span></div>
-          <div class="receipt-row"><span>彩蛋收集</span><span>${state.eggs.length} / ${EGGS.length}</span></div>
-          <div class="receipt-row"><span>累计互动</span><span>${state.actions} 次</span></div>
+          <div class="receipt-row"><span>云养天数 / 互动</span><span>第 ${state.daysCount} 天 / ${state.actions} 次</span></div>
+          <div class="receipt-row"><span>惊喜收集</span><span>${state.eggs.length} / ${EGGS.length}</span></div>
           <div class="receipt-row"><span>签发日期</span><span>${dateStr}</span></div>
           <hr class="receipt-divider" />
           <div class="receipt-note">${escapeHtml(fmt(state.secretNote))}</div>
@@ -3258,14 +3921,10 @@
       }
 
       function escapeHtml(s) {
-        return String(s)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
-      // 像素绘制工具
+      // ========== 像素绘制引擎 ==========
       function getLcdPalette() {
         if (state.lcdWarm) {
           return { dark: "#472515", mid: "#8c4f31", light: "#fff3de", bg: "#fad8a8" };
@@ -3279,14 +3938,7 @@
       }
 
       function drawPixelHeart(x, y, size, color) {
-        const pattern = [
-          "0110110",
-          "1111111",
-          "1111111",
-          "0111110",
-          "0011100",
-          "0001000"
-        ];
+        const pattern = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
         pattern.forEach((row, ry) => {
           for (let rx = 0; rx < row.length; rx++) {
             if (row[rx] === "1") pxRect(x + rx * size, y + ry * size, size, size, color);
@@ -3299,8 +3951,306 @@
         pxRect(x - 4, y, 10, 2, color);
       }
 
-      function drawCharacter(cx, cy, t, pal) {
+      // 渲染已购买并摆放的小屋像素家具
+      function drawRoomDecor(t, pal) {
+        if (state.outing) return;
+
+        // 梦幻星星灯串
+        if (state.activeDecor.includes("lights")) {
+          for (let lx = 10; lx < 310; lx += 22) {
+            const sag = Math.round(Math.sin((lx / 310) * Math.PI) * 8);
+            pxRect(lx, 5 + sag, 22, 2, pal.mid);
+            const lit = (Math.floor(t / 18) + lx) % 2 === 0;
+            pxRect(lx + 8, 7 + sag, 4, 4, lit ? pal.light : pal.dark);
+            pxRect(lx + 9, 6 + sag, 2, 2, pal.dark);
+          }
+        }
+
+        // 爱心照片墙
+        if (state.activeDecor.includes("frame")) {
+          pxRect(228, 30, 34, 28, pal.dark);
+          pxRect(231, 33, 28, 22, pal.light);
+          drawPixelHeart(238, 38, 2, pal.mid);
+        }
+
+        // 窗台小盆栽（左侧）
+        if (state.activeDecor.includes("plant")) {
+          const sway = Math.round(Math.sin(t * 0.08) * 2);
+          pxRect(22, 114, 22, 20, pal.dark);
+          pxRect(25, 117, 16, 14, pal.mid);
+          pxRect(20, 110, 26, 5, pal.dark);
+          pxRect(31, 96, 4, 14, pal.dark);
+          pxRect(23 + sway, 92, 10, 6, pal.dark);
+          pxRect(33 + sway, 89, 10, 6, pal.dark);
+          pxRect(25 + sway, 94, 6, 3, pal.light);
+          pxRect(35 + sway, 91, 6, 3, pal.light);
+        }
+
+        // 温馨小台灯（右侧）
+        if (state.activeDecor.includes("lamp")) {
+          pxRect(262, 116, 36, 18, pal.dark);
+          pxRect(265, 119, 30, 12, pal.mid);
+          pxRect(278, 98, 4, 18, pal.dark);
+          pxRect(268, 86, 24, 13, pal.dark);
+          pxRect(271, 89, 18, 7, pal.light);
+          if (Math.floor(t / 30) % 2 === 0) {
+            ctx.globalAlpha = 0.2;
+            pxRect(262, 99, 36, 16, pal.light);
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        // 像素小猫咪伴侣（地板散步摇尾巴）
+        if (state.activeDecor.includes("kitty")) {
+          const kx = Math.round(68 + Math.sin(t * 0.025) * 32);
+          const ky = 122;
+          const tailWag = Math.round(Math.sin(t * 0.16) * 3);
+          pxRect(kx, ky, 16, 10, pal.dark);
+          pxRect(kx + 2, ky + 2, 12, 6, pal.light);
+          // 猫头与耳朵
+          pxRect(kx + 12, ky - 6, 10, 9, pal.dark);
+          pxRect(kx + 14, ky - 4, 6, 5, pal.light);
+          pxRect(kx + 12, ky - 9, 3, 3, pal.dark);
+          pxRect(kx + 19, ky - 9, 3, 3, pal.dark);
+          pxRect(kx + 15, ky - 2, 2, 2, pal.dark);
+          pxRect(kx + 19, ky - 2, 2, 2, pal.dark);
+          // 摇尾巴
+          pxRect(kx - 4, ky - 4 + tailWag, 4, 6, pal.dark);
+          // 小脚
+          pxRect(kx + 2, ky + 10, 3, 3, pal.dark);
+          pxRect(kx + 11, ky + 10, 3, 3, pal.dark);
+        }
+      }
+
+      // 绘制哄睡像素小被窝
+      function drawSleepingScene(cx, cy, t, pal) {
         const s = 4;
+        const breathe = Math.sin(t * 0.06) * 2;
+
+        // 弯月与星光（精致像素弯月）
+        const moonRows = [
+          "001110",
+          "011100",
+          "111000",
+          "111000",
+          "011100",
+          "001110"
+        ];
+        moonRows.forEach((row, ry) => {
+          for (let rx = 0; rx < row.length; rx++) {
+            if (row[rx] === "1") pxRect(38 + rx * 2, 18 + ry * 2, 2, 2, pal.mid);
+          }
+        });
+
+        // 枕头
+        pxRect(cx - 44, cy - 12, 34, 24, pal.dark);
+        pxRect(cx - 40, cy - 8, 26, 16, pal.light);
+
+        // 小人头部靠在枕头上
+        pxRect(cx - 32, cy - 20 + breathe * 0.4, 34, 28, pal.dark);
+        pxRect(cx - 28, cy - 16 + breathe * 0.4, 26, 20, pal.light);
+        // 闭眼安睡 - -
+        pxRect(cx - 24, cy - 6 + breathe * 0.4, 7, 3, pal.dark);
+        pxRect(cx - 12, cy - 6 + breathe * 0.4, 7, 3, pal.dark);
+        // 腮红与微笑
+        pxRect(cx - 26, cy - 1 + breathe * 0.4, 4, 3, pal.mid);
+        pxRect(cx - 8, cy - 1 + breathe * 0.4, 4, 3, pal.mid);
+
+        // 像素小被子（随呼吸微微起伏）
+        pxRect(cx - 6, cy - 14 + breathe, 64, 38 - breathe, pal.dark);
+        pxRect(cx - 2, cy - 10 + breathe, 56, 30 - breathe, pal.mid);
+        // 被子翻边 + 爱心图案
+        pxRect(cx - 6, cy - 14 + breathe, 12, 38 - breathe, pal.light);
+        pxRect(cx - 6, cy - 14 + breathe, 12, 3, pal.dark);
+        drawPixelHeart(cx + 22, cy - 2 + breathe, 2, pal.light);
+
+        // 漂浮的 Zzz
+        ctx.fillStyle = pal.dark;
+        ctx.font = "bold 11px monospace";
+        const zOff = (t * 0.4) % 28;
+        ctx.globalAlpha = Math.max(0.2, 1 - zOff / 30);
+        ctx.fillText("Z", cx - 10 + zOff * 0.5, cy - 26 - zOff);
+        ctx.font = "bold 9px monospace";
+        ctx.fillText("z", cx + 4 + ((zOff + 14) % 28) * 0.4, cy - 20 - ((zOff + 14) % 28));
+        ctx.globalAlpha = 1;
+      }
+
+      // 角色本体绘制（主场景与街机复用）
+      function drawCharacterCore(t, pal, miniArcade = false) {
+        const s = 4;
+
+        // 放风背着的小书包
+        if (state.outing && !miniArcade) {
+          pxRect(-9 * s, 2 * s, 3 * s, 5 * s, pal.dark);
+          pxRect(-8 * s, 3 * s, 2 * s, 3 * s, pal.mid);
+        }
+
+        // 小恐龙连体衣尾巴与背刺
+        if (state.activeOutfit === "dino") {
+          const tailBob = Math.round(Math.sin(t * 0.2) * 3);
+          pxRect(-10 * s, 4 * s + tailBob, 5 * s, 3 * s, pal.dark);
+          pxRect(-9 * s, 5 * s + tailBob, 3 * s, s, pal.mid);
+          pxRect(-7 * s, -9 * s, 3 * s, 2 * s, pal.mid);
+          pxRect(-2 * s, -10 * s, 3 * s, 3 * s, pal.mid);
+          pxRect(3 * s, -9 * s, 3 * s, 2 * s, pal.mid);
+        }
+
+        // 圆润像素小团子头部
+        pxRect(-6 * s, -7 * s, 12 * s, s, pal.dark);
+        pxRect(-7 * s, -6 * s, 14 * s, 9 * s, pal.dark);
+        pxRect(-6 * s, 3 * s, 12 * s, s, pal.dark);
+        pxRect(-6 * s, -6 * s, 12 * s, 9 * s, pal.light);
+        pxRect(-5 * s, -5 * s, 2 * s, s, "#ffffff");
+
+        // 身体
+        pxRect(-5 * s, 4 * s, 10 * s, 4 * s, pal.dark);
+        pxRect(-4 * s, 4 * s, 8 * s, 3 * s, pal.mid);
+        pxRect(-2 * s, 5 * s, 4 * s, s, pal.light);
+
+        // 小手
+        const armWave = (!miniArcade && (animState === "pat" || animState === "party" || animState === "poke" || animState === "codeRain")) ? -2 * s : 0;
+        pxRect(-7 * s, 4 * s + armWave, 2 * s, 2 * s, pal.dark);
+        pxRect(5 * s, 4 * s + armWave, 2 * s, 2 * s, pal.dark);
+
+        // 离家出走手提小行李箱
+        if (!miniArcade && animState === "runaway") {
+          pxRect(7 * s, 4 * s, 4 * s, 4 * s, pal.dark);
+          pxRect(8 * s, 5 * s, 2 * s, 2 * s, pal.light);
+          pxRect(8 * s, 3 * s, 2 * s, s, pal.dark);
+        }
+
+        // 小脚
+        const legStep = (miniArcade || state.outing || animState === "walk" || animState === "runaway") ? Math.sin(t * 0.5) * 3 : 0;
+        pxRect(-4 * s, 8 * s + legStep, 2 * s, 2 * s, pal.dark);
+        pxRect(2 * s, 8 * s - legStep, 2 * s, 2 * s, pal.dark);
+
+        // 深夜睡帽或 6 款基础配饰
+        if (!miniArcade && isNightTime() && animState === "idle" && !state.outing && state.activeOutfit !== "astro") {
+          pxRect(-5 * s, -9 * s, 10 * s, 2 * s, pal.dark);
+          pxRect(-3 * s, -11 * s, 6 * s, 2 * s, pal.mid);
+          pxRect(3 * s, -11 * s, 3 * s, 2 * s, pal.dark);
+          pxRect(5 * s, -10 * s, 2 * s, 2 * s, pal.light);
+        } else if (state.activeOutfit !== "astro") {
+          if (state.accessory === "ahoge") {
+            const sway = Math.round(Math.sin(t * 0.14) * 2);
+            pxRect(-1 * s + sway, -9 * s, s, 2 * s, pal.dark);
+            pxRect(0 * s + sway, -10 * s, 2 * s, s, pal.dark);
+          } else if (state.accessory === "cat") {
+            pxRect(-6 * s, -9 * s, 3 * s, 2 * s, pal.dark);
+            pxRect(-5 * s, -10 * s, 2 * s, s, pal.dark);
+            pxRect(-5 * s, -8 * s, s, s, pal.mid);
+            pxRect(3 * s, -9 * s, 3 * s, 2 * s, pal.dark);
+            pxRect(3 * s, -10 * s, 2 * s, s, pal.dark);
+            pxRect(4 * s, -8 * s, s, s, pal.mid);
+          } else if (state.accessory === "cap") {
+            pxRect(-7 * s, -9 * s, 14 * s, 2 * s, pal.dark);
+            pxRect(-5 * s, -10 * s, 10 * s, s, pal.dark);
+            pxRect(4 * s, -8 * s, 5 * s, s, pal.dark);
+            pxRect(-4 * s, -9 * s, 8 * s, s, pal.mid);
+          } else if (state.accessory === "bow") {
+            pxRect(-4 * s, -10 * s, 3 * s, 3 * s, pal.dark);
+            pxRect(1 * s, -10 * s, 3 * s, 3 * s, pal.dark);
+            pxRect(-1 * s, -9 * s, 2 * s, 2 * s, pal.mid);
+            pxRect(-3 * s, -9 * s, s, s, pal.light);
+            pxRect(2 * s, -9 * s, s, s, pal.light);
+          } else if (state.accessory === "crown") {
+            pxRect(-4 * s, -9 * s, 8 * s, 2 * s, pal.dark);
+            pxRect(-4 * s, -11 * s, 2 * s, 2 * s, pal.dark);
+            pxRect(-1 * s, -11 * s, 2 * s, 2 * s, pal.dark);
+            pxRect(2 * s, -11 * s, 2 * s, 2 * s, pal.dark);
+            pxRect(-3 * s, -9 * s, 6 * s, s, pal.light);
+          }
+        }
+
+        // 脸部表情
+        const blinking = !miniArcade && (t % 145 > 137) && animState === "idle";
+        if (!miniArcade && (animState === "pat" || animState === "party" || animState === "codeRain" || animState === "stuffed")) {
+          pxRect(-4 * s, -2 * s, s, s, pal.dark);
+          pxRect(-3 * s, -3 * s, s, s, pal.dark);
+          pxRect(-2 * s, -2 * s, s, s, pal.dark);
+          pxRect(2 * s, -2 * s, s, s, pal.dark);
+          pxRect(3 * s, -3 * s, s, s, pal.dark);
+          pxRect(4 * s, -2 * s, s, s, pal.dark);
+          pxRect(-5 * s, 0, 2 * s, s, pal.mid);
+          pxRect(3 * s, 0, 2 * s, s, pal.mid);
+          pxRect(-1 * s, 0, 2 * s, 2 * s, pal.dark);
+          if (animState === "pat") {
+            const hx = Math.sin(t * 0.32) * 8;
+            pxRect(-4 * s + hx, -12 * s, 8 * s, 2 * s, pal.dark);
+            pxRect(-3 * s + hx, -11 * s, 6 * s, s, pal.light);
+          }
+        } else if (!miniArcade && (animState === "scold" || animState === "runaway")) {
+          pxRect(-4 * s, -3 * s, 2 * s, s, pal.dark);
+          pxRect(-3 * s, -2 * s, 2 * s, s, pal.dark);
+          pxRect(2 * s, -3 * s, 2 * s, s, pal.dark);
+          pxRect(1 * s, -2 * s, 2 * s, s, pal.dark);
+          pxRect(-4 * s, 0, s, 2 * s, pal.mid);
+          pxRect(3 * s, 0, s, 2 * s, pal.mid);
+          pxRect(-1 * s, 1 * s, 2 * s, s, pal.dark);
+          if (animState === "scold") {
+            pxRect(-2 * s, -10 * s, 4 * s, 3 * s, pal.dark);
+            pxRect(-1 * s, -9 * s, 2 * s, s, pal.light);
+            pxRect(7 * s, -6 * s, s, 11 * s, pal.dark);
+            pxRect(8 * s, -6 * s, 5 * s, 4 * s, pal.dark);
+            pxRect(9 * s, -5 * s, 3 * s, 2 * s, pal.light);
+          }
+        } else if (!miniArcade && animState === "eat") {
+          pxRect(-4 * s, -3 * s, 2 * s, 2 * s, pal.dark);
+          pxRect(2 * s, -3 * s, 2 * s, 2 * s, pal.dark);
+          const openM = Math.floor(t / 8) % 2 === 0;
+          if (openM) pxRect(-2 * s, 0, 4 * s, 2 * s, pal.dark);
+          else pxRect(-1 * s, 1 * s, 2 * s, s, pal.dark);
+          ctx.font = "20px sans-serif";
+          ctx.fillText(animFoodIcon, 24, 14 + Math.sin(t * 0.4) * 3);
+        } else if (!miniArcade && animState === "neglect") {
+          pxRect(-4 * s, -2 * s, 2 * s, s, pal.dark);
+          pxRect(2 * s, -2 * s, 2 * s, s, pal.dark);
+          pxRect(-1 * s, 1 * s, 2 * s, s, pal.dark);
+        } else {
+          if (blinking) {
+            pxRect(-4 * s, -2 * s, 2 * s, s, pal.dark);
+            pxRect(2 * s, -2 * s, 2 * s, s, pal.dark);
+          } else {
+            pxRect(-4 * s, -3 * s, 2 * s, 2 * s, pal.dark);
+            pxRect(2 * s, -3 * s, 2 * s, 2 * s, pal.dark);
+            pxRect(-4 * s, -3 * s, 2, 2, pal.light);
+            pxRect(2 * s, -3 * s, 2, 2, pal.light);
+          }
+          pxRect(-5 * s, 0, s, s, pal.mid);
+          pxRect(4 * s, 0, s, s, pal.mid);
+          pxRect(-1 * s, 0, 2 * s, s, pal.dark);
+        }
+
+        // 黑框眼镜或酷炫墨镜
+        if (state.activeOutfit === "shades") {
+          pxRect(-6 * s, -4 * s, 5 * s, 3 * s, pal.dark);
+          pxRect(1 * s, -4 * s, 5 * s, 3 * s, pal.dark);
+          pxRect(-1 * s, -3 * s, 2 * s, s, pal.dark);
+          pxRect(-5 * s, -3 * s, s, s, pal.light);
+          pxRect(2 * s, -3 * s, s, s, pal.light);
+        } else if (state.accessory === "glasses") {
+          pxRect(-5 * s, -4 * s, 4 * s, s, pal.dark);
+          pxRect(-5 * s, -1 * s, 4 * s, s, pal.dark);
+          pxRect(-5 * s, -4 * s, s, 4 * s, pal.dark);
+          pxRect(-2 * s, -4 * s, s, 4 * s, pal.dark);
+          pxRect(-1 * s, -3 * s, 2 * s, s, pal.dark);
+          pxRect(1 * s, -4 * s, 4 * s, s, pal.dark);
+          pxRect(1 * s, -1 * s, 4 * s, s, pal.dark);
+          pxRect(1 * s, -4 * s, s, 4 * s, pal.dark);
+          pxRect(4 * s, -4 * s, s, 4 * s, pal.dark);
+        }
+
+        // 宇航员玻璃泡泡头盔（画在最外层）
+        if (state.activeOutfit === "astro") {
+          ctx.strokeStyle = pal.dark;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(-9 * s, -9 * s, 18 * s, 14 * s);
+          pxRect(-8 * s, -8 * s, 3 * s, s, "#ffffff");
+          pxRect(-8 * s, -7 * s, s, 2 * s, "#ffffff");
+        }
+      }
+
+      function drawCharacter(cx, cy, t, pal) {
         let bounceY = Math.sin(t * 0.11) * 3;
         let offsetX = 0;
         let lyingDown = false;
@@ -3308,7 +4258,6 @@
         let scaleY = 1;
 
         if (state.outing) {
-          // 放风赶路动画
           offsetX = Math.sin(t * 0.08) * 44;
           bounceY = Math.abs(Math.sin(t * 0.36)) * -8;
         } else if (animState === "eat") {
@@ -3347,7 +4296,6 @@
         const x = cx + offsetX;
         const y = cy + bounceY;
 
-        // 地面阴影
         ctx.fillStyle = pal.dark;
         ctx.globalAlpha = 0.18;
         ctx.fillRect(Math.round(x - 26 * scaleX), Math.round(cy + 34), Math.round(52 * scaleX), 6);
@@ -3356,156 +4304,8 @@
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(scaleX, scaleY);
-        if (lyingDown) {
-          ctx.rotate(Math.sin(t * 0.1) * 0.25 + 1.32);
-        }
-
-        // 放风背着的小书包
-        if (state.outing) {
-          pxRect(-9 * s, 2 * s, 3 * s, 5 * s, pal.dark);
-          pxRect(-8 * s, 3 * s, 2 * s, 3 * s, pal.mid);
-        }
-
-        // 圆润像素小团子头部
-        pxRect(-6 * s, -7 * s, 12 * s, s, pal.dark);
-        pxRect(-7 * s, -6 * s, 14 * s, 9 * s, pal.dark);
-        pxRect(-6 * s, 3 * s, 12 * s, s, pal.dark);
-        pxRect(-6 * s, -6 * s, 12 * s, 9 * s, pal.light);
-        pxRect(-5 * s, -5 * s, 2 * s, s, "#ffffff");
-
-        // 身体
-        pxRect(-5 * s, 4 * s, 10 * s, 4 * s, pal.dark);
-        pxRect(-4 * s, 4 * s, 8 * s, 3 * s, pal.mid);
-        pxRect(-2 * s, 5 * s, 4 * s, s, pal.light);
-
-        // 小手
-        const armWave = (animState === "pat" || animState === "party" || animState === "poke" || animState === "codeRain") ? -2 * s : 0;
-        pxRect(-7 * s, 4 * s + armWave, 2 * s, 2 * s, pal.dark);
-        pxRect(5 * s, 4 * s + armWave, 2 * s, 2 * s, pal.dark);
-
-        // 离家出走手提小行李箱
-        if (animState === "runaway") {
-          pxRect(7 * s, 4 * s, 4 * s, 4 * s, pal.dark);
-          pxRect(8 * s, 5 * s, 2 * s, 2 * s, pal.light);
-          pxRect(8 * s, 3 * s, 2 * s, s, pal.dark);
-        }
-
-        // 小脚
-        const legStep = (state.outing || animState === "walk" || animState === "runaway") ? Math.sin(t * 0.5) * 3 : 0;
-        pxRect(-4 * s, 8 * s + legStep, 2 * s, 2 * s, pal.dark);
-        pxRect(2 * s, 8 * s - legStep, 2 * s, 2 * s, pal.dark);
-
-        // 深夜睡帽（凌晨时自动戴在头顶）或 6 款造型配饰
-        if (isNightTime() && animState === "idle" && !state.outing) {
-          pxRect(-5 * s, -9 * s, 10 * s, 2 * s, pal.dark);
-          pxRect(-3 * s, -11 * s, 6 * s, 2 * s, pal.mid);
-          pxRect(3 * s, -11 * s, 3 * s, 2 * s, pal.dark);
-          pxRect(5 * s, -10 * s, 2 * s, 2 * s, pal.light);
-        } else if (state.accessory === "ahoge") {
-          const sway = Math.round(Math.sin(t * 0.14) * 2);
-          pxRect(-1 * s + sway, -9 * s, s, 2 * s, pal.dark);
-          pxRect(0 * s + sway, -10 * s, 2 * s, s, pal.dark);
-        } else if (state.accessory === "cat") {
-          pxRect(-6 * s, -9 * s, 3 * s, 2 * s, pal.dark);
-          pxRect(-5 * s, -10 * s, 2 * s, s, pal.dark);
-          pxRect(-5 * s, -8 * s, s, s, pal.mid);
-          pxRect(3 * s, -9 * s, 3 * s, 2 * s, pal.dark);
-          pxRect(3 * s, -10 * s, 2 * s, s, pal.dark);
-          pxRect(4 * s, -8 * s, s, s, pal.mid);
-        } else if (state.accessory === "cap") {
-          pxRect(-7 * s, -9 * s, 14 * s, 2 * s, pal.dark);
-          pxRect(-5 * s, -10 * s, 10 * s, s, pal.dark);
-          pxRect(4 * s, -8 * s, 5 * s, s, pal.dark);
-          pxRect(-4 * s, -9 * s, 8 * s, s, pal.mid);
-        } else if (state.accessory === "bow") {
-          pxRect(-4 * s, -10 * s, 3 * s, 3 * s, pal.dark);
-          pxRect(1 * s, -10 * s, 3 * s, 3 * s, pal.dark);
-          pxRect(-1 * s, -9 * s, 2 * s, 2 * s, pal.mid);
-          pxRect(-3 * s, -9 * s, s, s, pal.light);
-          pxRect(2 * s, -9 * s, s, s, pal.light);
-        } else if (state.accessory === "crown") {
-          pxRect(-4 * s, -9 * s, 8 * s, 2 * s, pal.dark);
-          pxRect(-4 * s, -11 * s, 2 * s, 2 * s, pal.dark);
-          pxRect(-1 * s, -11 * s, 2 * s, 2 * s, pal.dark);
-          pxRect(2 * s, -11 * s, 2 * s, 2 * s, pal.dark);
-          pxRect(-3 * s, -9 * s, 6 * s, s, pal.light);
-        }
-
-        // 脸部表情
-        const blinking = (t % 145 > 137) && animState === "idle";
-        if (animState === "pat" || animState === "party" || animState === "codeRain" || animState === "stuffed") {
-          pxRect(-4 * s, -2 * s, s, s, pal.dark);
-          pxRect(-3 * s, -3 * s, s, s, pal.dark);
-          pxRect(-2 * s, -2 * s, s, s, pal.dark);
-          pxRect(2 * s, -2 * s, s, s, pal.dark);
-          pxRect(3 * s, -3 * s, s, s, pal.dark);
-          pxRect(4 * s, -2 * s, s, s, pal.dark);
-          pxRect(-5 * s, 0, 2 * s, s, pal.mid);
-          pxRect(3 * s, 0, 2 * s, s, pal.mid);
-          pxRect(-1 * s, 0, 2 * s, 2 * s, pal.dark);
-          if (animState === "pat") {
-            const hx = Math.sin(t * 0.32) * 8;
-            pxRect(-4 * s + hx, -12 * s, 8 * s, 2 * s, pal.dark);
-            pxRect(-3 * s + hx, -11 * s, 6 * s, s, pal.light);
-          }
-        } else if (animState === "scold" || animState === "runaway") {
-          pxRect(-4 * s, -3 * s, 2 * s, s, pal.dark);
-          pxRect(-3 * s, -2 * s, 2 * s, s, pal.dark);
-          pxRect(2 * s, -3 * s, 2 * s, s, pal.dark);
-          pxRect(1 * s, -2 * s, 2 * s, s, pal.dark);
-          pxRect(-4 * s, 0, s, 2 * s, pal.mid);
-          pxRect(3 * s, 0, s, 2 * s, pal.mid);
-          pxRect(-1 * s, 1 * s, 2 * s, s, pal.dark);
-          if (animState === "scold") {
-            pxRect(-2 * s, -10 * s, 4 * s, 3 * s, pal.dark);
-            pxRect(-1 * s, -9 * s, 2 * s, s, pal.light);
-            pxRect(7 * s, -6 * s, s, 11 * s, pal.dark);
-            pxRect(8 * s, -6 * s, 5 * s, 4 * s, pal.dark);
-            pxRect(9 * s, -5 * s, 3 * s, 2 * s, pal.light);
-          }
-        } else if (animState === "eat") {
-          pxRect(-4 * s, -3 * s, 2 * s, 2 * s, pal.dark);
-          pxRect(2 * s, -3 * s, 2 * s, 2 * s, pal.dark);
-          const openM = Math.floor(t / 8) % 2 === 0;
-          if (openM) {
-            pxRect(-2 * s, 0, 4 * s, 2 * s, pal.dark);
-          } else {
-            pxRect(-1 * s, 1 * s, 2 * s, s, pal.dark);
-          }
-          ctx.font = "20px sans-serif";
-          ctx.fillText(animFoodIcon, 24, 14 + Math.sin(t * 0.4) * 3);
-        } else if (animState === "neglect") {
-          pxRect(-4 * s, -2 * s, 2 * s, s, pal.dark);
-          pxRect(2 * s, -2 * s, 2 * s, s, pal.dark);
-          pxRect(-1 * s, 1 * s, 2 * s, s, pal.dark);
-        } else {
-          if (blinking) {
-            pxRect(-4 * s, -2 * s, 2 * s, s, pal.dark);
-            pxRect(2 * s, -2 * s, 2 * s, s, pal.dark);
-          } else {
-            pxRect(-4 * s, -3 * s, 2 * s, 2 * s, pal.dark);
-            pxRect(2 * s, -3 * s, 2 * s, 2 * s, pal.dark);
-            pxRect(-4 * s, -3 * s, 2, 2, pal.light);
-            pxRect(2 * s, -3 * s, 2, 2, pal.light);
-          }
-          pxRect(-5 * s, 0, s, s, pal.mid);
-          pxRect(4 * s, 0, s, s, pal.mid);
-          pxRect(-1 * s, 0, 2 * s, s, pal.dark);
-        }
-
-        // 黑框眼镜
-        if (state.accessory === "glasses") {
-          pxRect(-5 * s, -4 * s, 4 * s, s, pal.dark);
-          pxRect(-5 * s, -1 * s, 4 * s, s, pal.dark);
-          pxRect(-5 * s, -4 * s, s, 4 * s, pal.dark);
-          pxRect(-2 * s, -4 * s, s, 4 * s, pal.dark);
-          pxRect(-1 * s, -3 * s, 2 * s, s, pal.dark);
-          pxRect(1 * s, -4 * s, 4 * s, s, pal.dark);
-          pxRect(1 * s, -1 * s, 4 * s, s, pal.dark);
-          pxRect(1 * s, -4 * s, s, 4 * s, pal.dark);
-          pxRect(4 * s, -4 * s, s, 4 * s, pal.dark);
-        }
-
+        if (lyingDown) ctx.rotate(Math.sin(t * 0.1) * 0.25 + 1.32);
+        drawCharacterCore(t, pal, false);
         ctx.restore();
       }
 
@@ -3513,22 +4313,23 @@
       function renderLoop() {
         frameTick++;
         const pal = getLcdPalette();
-        const now = Date.now();
 
-        // 每 15 帧刷新外出倒计时
-        if (state.outing && frameTick % 15 === 0) {
-          updateOutingHud();
+        if (arcade.active) {
+          updateArcadeFrame(pal);
+          requestAnimationFrame(renderLoop);
+          return;
         }
 
-        // 放风途中每隔 12 秒自动播报一句旅途见闻
+        const now = Date.now();
+        if (state.outing && frameTick % 15 === 0) updateOutingHud();
+
         if (state.outing && now - lastChatterAt > 11000) {
           const trip = TRIPS[state.outing.type] || TRIPS.stroll;
           say(pick(trip.travelLines));
         }
 
-        // 闲置碎碎念与卖惨逻辑
         const anyModalOpen = document.querySelector(".modal-overlay.open") || document.querySelector(".lcd-drawer.open");
-        if (!state.outing && animState === "idle" && !anyModalOpen) {
+        if (!state.sleeping && !state.outing && animState === "idle" && !anyModalOpen) {
           const idleSec = (now - lastInteractAt) / 1000;
           const chatSec = (now - lastChatterAt) / 1000;
           if (idleSec > 20) {
@@ -3554,7 +4355,7 @@
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // 极客代码雨彩蛋背景
+        // 极客代码雨背景
         if (animState === "codeRain") {
           ctx.fillStyle = pal.mid;
           ctx.font = "bold 10px monospace";
@@ -3564,7 +4365,7 @@
           }
         }
 
-        // 飘动像素云与闪烁星星
+        // 像素云朵与星星
         ctx.globalAlpha = 0.16;
         const cloudSpeed = state.outing ? 0.9 : 0.24;
         const cloudX = (frameTick * cloudSpeed) % 360 - 40;
@@ -3584,7 +4385,7 @@
         }
         ctx.globalAlpha = 1;
 
-        // 暖屏许愿流星动画
+        // 流星动画
         if (shootingStar) {
           shootingStar.x -= 6;
           shootingStar.y += 2.2;
@@ -3594,19 +4395,24 @@
           if (shootingStar.life <= 0) shootingStar = null;
         }
 
-        // 地面像素草地线（放风或跑动时滚动）
+        // 地面线
         const groundShift = (state.outing || animState === "walk" || animState === "runaway") ? (frameTick * 2.5) % 14 : 0;
         ctx.globalAlpha = 0.28;
         for (let gx = -14; gx < 330; gx += 14) {
           pxRect(gx - groundShift, 136, 7, 2, pal.dark);
-          if ((gx / 14) % 3 === 0) {
-            pxRect(gx - groundShift + 2, 132, 2, 4, pal.mid);
-          }
+          if ((gx / 14) % 3 === 0) pxRect(gx - groundShift + 2, 132, 2, 4, pal.mid);
         }
         ctx.globalAlpha = 1;
 
-        // 主角
-        drawCharacter(160, 98, frameTick, pal);
+        // 房间装扮家具
+        drawRoomDecor(frameTick, pal);
+
+        // 哄睡场景 or 主角
+        if (state.sleeping) {
+          drawSleepingScene(152, 110, frameTick, pal);
+        } else {
+          drawCharacter(160, 98, frameTick, pal);
+        }
 
         // 粒子
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -3614,13 +4420,9 @@
           p.x += p.vx;
           p.y += p.vy;
           p.life--;
-          if (p.type === "heart") {
-            drawPixelHeart(p.x, p.y, 2, pal.dark);
-          } else if (p.type === "sweat") {
-            pxRect(p.x, p.y, 4, 6, pal.mid);
-          } else {
-            drawPixelSpark(p.x, p.y, pal.dark);
-          }
+          if (p.type === "heart") drawPixelHeart(p.x, p.y, 2, pal.dark);
+          else if (p.type === "sweat") pxRect(p.x, p.y, 4, 6, pal.mid);
+          else drawPixelSpark(p.x, p.y, pal.dark);
           if (p.life <= 0) particles.splice(i, 1);
         }
 
@@ -3636,6 +4438,14 @@
         }
 
         requestAnimationFrame(renderLoop);
+      }
+
+      // ========== 街机触控 / 鼠标 / 键盘控制 ==========
+      function moveArcadeToClientX(clientX) {
+        if (!arcade.active || arcade.ended) return;
+        const rect = $("canvasStage").getBoundingClientRect();
+        const ratio = (clientX - rect.left) / rect.width;
+        arcade.targetX = Math.max(26, Math.min(294, ratio * canvas.width));
       }
 
       // 事件绑定
@@ -3664,9 +4474,40 @@
 
         $("btnPat").addEventListener("click", doPat);
         $("btnScold").addEventListener("click", doScold);
-        $("canvasStage").addEventListener("click", (e) => {
-          if (e.target.closest(".lcd-drawer") || e.target.closest(".outing-hud")) return;
+
+        // 四个副功能键
+        $("btnArcade").addEventListener("click", startArcade);
+        $("btnExitArcade").addEventListener("click", (e) => { e.stopPropagation(); exitArcade(); });
+        $("btnArcadeAgain").addEventListener("click", (e) => { e.stopPropagation(); startArcade(); });
+        $("btnArcadeBack").addEventListener("click", (e) => { e.stopPropagation(); exitArcade(); });
+
+        $("btnShop").addEventListener("click", () => openShopModal("decor"));
+        $("tabDecor").addEventListener("click", () => { playSfx("click"); activeShopTab = "decor"; renderShopModal(); });
+        $("tabOutfits").addEventListener("click", () => { playSfx("click"); activeShopTab = "outfits"; renderShopModal(); });
+        $("btnCloseShop").addEventListener("click", () => closeModal("shopModal"));
+
+        $("btnFortune").addEventListener("click", openFortuneModal);
+        $("btnCloseFortune").addEventListener("click", () => closeModal("fortuneModal"));
+
+        $("btnSleep").addEventListener("click", () => toggleSleep(false));
+
+        // 屏幕互动 + 街机操控
+        const stage = $("canvasStage");
+        stage.addEventListener("click", (e) => {
+          if (e.target.closest(".lcd-drawer") || e.target.closest(".outing-hud") || e.target.closest(".arcade-result")) return;
+          if (arcade.active) { moveArcadeToClientX(e.clientX); return; }
           doPoke(e);
+        });
+        stage.addEventListener("pointermove", (e) => {
+          if (arcade.active && (e.buttons > 0 || e.pointerType === "touch")) moveArcadeToClientX(e.clientX);
+        });
+        stage.addEventListener("pointerdown", (e) => {
+          if (arcade.active) moveArcadeToClientX(e.clientX);
+        });
+        window.addEventListener("keydown", (e) => {
+          if (!arcade.active || arcade.ended) return;
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") arcade.targetX = Math.max(26, arcade.targetX - 32);
+          if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") arcade.targetX = Math.min(294, arcade.targetX + 32);
         });
 
         $("lcdMeta").addEventListener("click", () => openBagModal("eggs"));
@@ -3708,10 +4549,7 @@
         $("btnSettings").addEventListener("click", openSettingsModal);
         $("btnOpenCert").addEventListener("click", openCertificateModal);
 
-        $("btnOpenSecretCode").addEventListener("click", () => {
-          closeModal("settingsModal");
-          openSecretModal();
-        });
+        $("btnOpenSecretCode").addEventListener("click", () => { closeModal("settingsModal"); openSecretModal(); });
         $("btnSubmitSecret").addEventListener("click", submitSecretCode);
         $("btnCloseSecret").addEventListener("click", () => closeModal("secretModal"));
 
@@ -3757,20 +4595,13 @@
         $("btnCloseSettings").addEventListener("click", () => closeModal("settingsModal"));
 
         $("btnResetAll").addEventListener("click", () => {
-          if (!confirm("确定要清空当前养成数值、冰箱库存、彩蛋和背包记录吗？（名字与设定会保留）")) return;
-          state.hunger = 72;
-          state.happy = 75;
-          state.obey = 70;
-          state.coins = 60;
-          state.actions = 0;
-          state.patCount = 0;
-          state.walkCount = 0;
-          state.rpsWins = 0;
-          state.foodStock = Object.assign({}, DEFAULT_STATE.foodStock);
-          state.outing = null;
-          state.eggs = [];
-          state.bag = [];
-          state.certUnlocked = false;
+          if (!confirm("确定要清空当前养成数值、装扮、冰箱、图鉴和背包记录吗？（名字与设定会保留）")) return;
+          Object.assign(state, {
+            hunger: 72, happy: 75, obey: 70, coins: 60, actions: 0, patCount: 0, walkCount: 0,
+            rpsWins: 0, arcadeBest: 0, arcadeRewardClaimed: false, sleeping: false,
+            ownedDecor: [], activeDecor: [], ownedOutfits: [], activeOutfit: "",
+            foodStock: Object.assign({}, DEFAULT_STATE.foodStock), outing: null, eggs: [], bag: [], certUnlocked: false
+          });
           saveState();
           closeModal("settingsModal");
           say("进度已重置！{ownerTitle}，我们重新开始云养寻宝吧～");
@@ -3782,7 +4613,7 @@
         $("btnCloseReceipt").addEventListener("click", () => closeModal("receiptModal"));
         $("btnClosePolaroid").addEventListener("click", () => closeModal("polaroidModal"));
 
-        ["adoptionModal", "settingsModal", "bagModal", "receiptModal", "polaroidModal", "secretModal"].forEach((id) => {
+        ["adoptionModal", "settingsModal", "bagModal", "receiptModal", "polaroidModal", "secretModal", "shopModal", "fortuneModal"].forEach((id) => {
           $(id).addEventListener("click", (e) => {
             if (e.target === $(id)) closeModal(id);
           });
@@ -3791,13 +4622,13 @@
 
       // 初始化
       bindEvents();
+      saveState();
       updateUI();
-      if (state.outing) {
-        if (state.outing.endAt <= Date.now()) {
-          finishOuting(false);
-        } else {
-          say(`{petName}正在外面${TRIPS[state.outing.type]?.name || "放风"}呢，再稍等一下就带礼回家！`);
-        }
+      if (state.sleeping) {
+        say(pick(GOODNIGHT_LINES));
+      } else if (state.outing) {
+        if (state.outing.endAt <= Date.now()) finishOuting(false);
+        else say(`{petName}正在外面${TRIPS[state.outing.type]?.name || "放风"}呢，再稍等一下就带礼回家！`);
       } else {
         say(getTimeGreeting());
       }
