@@ -1560,7 +1560,7 @@
       <div class="shell-inner">
         <!-- 顶部栏 -->
         <div class="top-bar">
-          <div class="brand-pill" id="brandPill" title="连点试试看？">
+          <div class="brand-pill" id="brandPill">
             <span class="brand-heart">♥</span>
             <span class="brand-title">LOVE-GOTCHI</span>
           </div>
@@ -1707,13 +1707,13 @@
             <span class="speaker-slot"></span>
           </div>
           <button class="cert-unlock-btn" id="btnOpenCert">💍 查看永久买断证书</button>
-          <span class="hint-tip" id="footerHint">戳小人 / 点顶部徽章藏彩蛋哦</span>
+          <span class="hint-tip" id="footerHint">戳屏幕小人也会撒娇哦～</span>
         </div>
       </div>
     </div>
 
     <div class="desk-caption">
-      <span>点右上角 🎒 看彩蛋图鉴</span>
+      <span>点右上角 ✏️ 改名</span>
       <span>·</span>
       <span>点 💰 猜拳赚零花钱</span>
       <span>·</span>
@@ -1808,7 +1808,7 @@
       </div>
 
       <div class="field-group">
-        <label class="field-label">掌机外壳配色（透明紫含电路板彩蛋）</label>
+        <label class="field-label">掌机外壳配色（透明紫含电路板纹理）</label>
         <div class="theme-swatches" id="themeSwatches">
           <button type="button" class="swatch-btn" data-theme="yellow">
             <span class="swatch-dot" style="background:#fde49b"></span>奶油黄
@@ -1832,7 +1832,7 @@
 
       <button class="primary-btn" id="btnSaveSettings">💾 保存定制设定</button>
       <button class="secondary-btn" id="btnCopyShareLink">🔗 复制专属定制链接（发给对象直接生效）</button>
-      <button class="secondary-btn" id="btnOpenSecretCode" style="background:#e9f8ff;">🔐 输入浪漫暗号（触发隐藏彩蛋）</button>
+      <button class="secondary-btn" id="btnOpenSecretCode" style="background:#e9f8ff;">🔐 对个专属暗号</button>
       <button class="danger-btn" id="btnResetAll">🔄 重置养成进度</button>
     </div>
   </div>
@@ -1872,7 +1872,7 @@
         </div>
         <button class="modal-close" id="btnCloseSecret">✕</button>
       </div>
-      <p class="modal-desc">输入你们之间的小暗号（提示：试试 <b>520</b>、<b>想你了</b>、<b>贴贴</b> 或 <b>干饭</b>），触发隐藏限定大礼！</p>
+      <p class="modal-desc">输入你们之间的专属浪漫暗号，看看会发生什么惊喜～</p>
       <div class="field-group">
         <input class="text-input" id="secretCodeInput" maxlength="16" placeholder="输入暗号..." />
       </div>
@@ -2156,9 +2156,9 @@
         "报告{ownerTitle}！刚刚大脑放空了三秒，满脑子还是你的名字。",
         "今天天气怎么样不重要，{ownerTitle}开心才是最重要的头等大事！",
         "小声问一句：{ownerTitle}一会儿要不要点「🎈 放风」让我去给你挣点奶茶钱？",
-        "听说连点左上角那个小徽章能解锁神秘暗号…嘘，{petName}没说过哦！",
+        "刚刚偷偷算了一卦，今天{ownerTitle}的好运指数高达 999%！",
         "{petName}今天乖不乖？要是觉得不够乖，可以点「🤚 摸头」夸夸我～",
-        "友情提示：饱腹满 100% 时再喂我，说不定会触发奇怪的变形哦！",
+        "不管是晴天还是下雨，只要{ownerTitle}点开这台掌机，{petName}都会第一时间冒泡！",
         "随时可以点右上角 📸 给我拍一张拍立得纪念照发朋友圈炫耀！"
       ];
 
@@ -2960,7 +2960,7 @@
             "叮咚！{ownerTitle}触发了{petName}的撒娇开关，申请贴贴！",
             "再戳一下{petName}就要顺着屏幕爬出来亲{ownerTitle}一口咯！",
             "被{ownerTitle}戳得脸颊发烫，悄悄掉了 💰+3 爱心币出来～",
-            "哇！再多戳几下试试，说不定会触发神秘连击彩蛋哦！"
+            "别老欺负电子小人呀，虽然{ownerTitle}戳我其实还挺开心的～"
           ]));
         }
 
@@ -3031,7 +3031,7 @@
           updateUI();
         } else {
           playSfx("scold");
-          showToast("🙈 这个暗号没对上哦～试试 520 / 想你了 / 贴贴 / 干饭");
+          showToast("🙈 这个暗号好像没对上哦，再想想你们的小暗语～");
         }
       }
 
@@ -3205,7 +3205,7 @@
             <span class="egg-icon">${unlocked ? egg.icon : "🥚"}</span>
             <div>
               <div class="egg-title">${unlocked ? egg.title : "？？？未发现彩蛋"} ${unlocked ? `<span style="color:#ff5285;font-size:11px;">✓ ${egg.rewardText}</span>` : ""}</div>
-              <div class="egg-desc">${unlocked ? `触发方式：${egg.hint}` : `线索提示：${egg.hint}`}</div>
+              <div class="egg-desc">${unlocked ? `已触发：${egg.hint}` : `尚未解锁，留待你们慢慢发掘 ✨`}</div>
             </div>
           `;
           eggList.appendChild(div);
@@ -3679,7 +3679,7 @@
           state.lcdWarm = !state.lcdWarm;
           saveState();
           updateUI();
-          showToast(state.lcdWarm ? "🌙 已切暖光屏（点天空试试看流星！）" : "☀️ 已切回经典像素绿屏");
+          showToast(state.lcdWarm ? "🌙 已切换暖光护眼屏" : "☀️ 已切回经典像素绿屏");
         });
 
         $("btnCycleTheme").addEventListener("click", () => {
